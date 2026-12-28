@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <uses-permission android:name="android.permission.health.READ_SLEEP" />
+    <!-- Solo para las actualizaciones chicas de la propia ADA (Nueva.kt). Android pregunta antes de instalar. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-feature android:name="android.hardware.microphone" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <queries>
+        <package android:name="com.anthropic.aibo" />
+        <package android:name="com.anthropic.claude" />
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <intent><action android:name="android.intent.action.SEND" /><data android:mimeType="text/plain" /></intent>
+    </queries>
+    <application android:label="ADA" android:icon="@mipmap/ic_launcher" android:theme="@style/Ada" android:allowBackup="false" android:largeHeap="true" android:extractNativeLibs="false">
+        <meta-data android:name="SamsungBasicInteraction" android:value="SEP10" />
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+            <intent-filter android:label="ADA"><action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="*/*" /></intent-filter>
+            <intent-filter android:label="ADA"><action android:name="android.intent.action.SEND_MULTIPLE" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="*/*" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.VOICE_COMMAND" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+            <!-- Tocar un «.adamini» en Mis archivos o en Descargas. -->
+            <intent-filter android:label="Actualizar ADA"><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><data android:scheme="content" android:mimeType="application/octet-stream" /></intent-filter>
+            <intent-filter android:label="Actualizar ADA"><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.adamini" /></intent-filter>
+            <!-- La vuelta del navegador al darle permiso a ADA en otra app. -->
+            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="app.ada.movil" android:path="/conectada" /></intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/atajos" />
+        </activity>
+        <activity-alias android:name=".Preguntar" android:targetActivity=".MainActivity" android:exported="true" android:label="@string/preguntar"><intent-filter><action android:name="android.intent.action.PROCESS_TEXT" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter></activity-alias>
+        <!-- Android pide una pantalla que explique para qué se leen los datos de salud: está en Ajustes. -->
+        <activity-alias android:name=".Salud" android:targetActivity=".MainActivity" android:exported="true" android:permission="android.permission.START_VIEW_PERMISSION_USAGE"><intent-filter><action android:name="android.intent.action.VIEW_PERMISSION_USAGE" /><category android:name="android.intent.category.HEALTH_PERMISSIONS" /></intent-filter></activity-alias>
+        <service android:name=".AdaTile" android:exported="true" android:icon="@drawable/ic_ada" android:label="@string/hablar" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter></service>
+        <activity android:name=".UnlockActivity" android:exported="false" android:theme="@style/Ada.Transparente" android:launchMode="singleInstance"
+            android:excludeFromRecents="true" android:taskAffinity="" android:configChanges="orientation|screenSize|screenLayout" />
+        <provider android:name=".PhotoProvider" android:authorities="app.ada.movil.fotos" android:exported="false" android:grantUriPermissions="true" />
+        <activity android:name=".DuetActivity" android:exported="false" android:theme="@style/Ada.Transparente" android:excludeFromRecents="true" android:taskAffinity="" android:noHistory="true" />
+        <activity android:name=".WakeActivity" android:exported="false" android:theme="@style/Ada.Transparente" android:excludeFromRecents="true" android:taskAffinity="" android:noHistory="true" />
+        <service android:name=".Sleeper" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Volver a prender la asistente al desbloquear, después de reiniciar" />
+        </service>
+        <service android:name=".AdaService" android:exported="false" android:foregroundServiceType="microphone|specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Avisar que falta un toque para volver a escuchar" />
+        </service>
+        <receiver android:name=".UpdatedReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>
+        <receiver android:name=".BarWidget" android:exported="false" android:label="@string/w_bar"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_bar" /></receiver>
+        <receiver android:name=".HabitsWidget" android:exported="false" android:label="@string/w_habits"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_habits" /></receiver>
+        <receiver android:name=".PixelWidget" android:exported="false" android:label="@string/w_pixel"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_pixel" /></receiver>
+        <receiver android:name=".OneWidget" android:exported="false" android:label="@string/w_one"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_one" /></receiver>
+        <receiver android:name=".MoodWidget" android:exported="false" android:label="@string/w_mood"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_mood" /></receiver>
+        <receiver android:name=".OrbWidget" android:exported="false" android:label="@string/w_orb"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_orb" /></receiver>
+        <receiver android:name=".DuetWidget" android:exported="false" android:label="@string/w_duet"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_duet" /></receiver>
+        <!-- Los de la pantalla de bloqueo van abiertos porque así los busca Samsung. Otra app solo podría pedirles que se redibujen. -->
+        <receiver android:name=".StackWidget" android:exported="false" android:label="@string/w_stack"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_stack" /></receiver>
+        <receiver android:name=".WeekWidget" android:exported="false" android:label="@string/w_week"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_week" /></receiver>
+        <receiver android:name=".SkyWidget" android:exported="false" android:label="@string/w_sky"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_sky" /></receiver>
+        <receiver android:name=".DateWidget" android:exported="false" android:label="@string/w_date"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/w_date" /></receiver>
+        <receiver android:name=".LockRing" android:exported="true" android:label="@string/l_ring"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/l_ring" /></receiver>
+        <receiver android:name=".LockSky" android:exported="true" android:label="@string/l_sky"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/l_sky" /></receiver>
+        <receiver android:name=".LockTalk" android:exported="true" android:label="@string/l_talk"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/l_talk" /></receiver>
+        <receiver android:name=".LockDuet" android:exported="true" android:label="@string/l_duet"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/l_duet" /></receiver>
+        <receiver android:name=".LockWeek" android:exported="true" android:label="@string/l_week"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/l_week" /></receiver>
+        <receiver android:name=".LockNext" android:exported="true" android:label="@string/l_next"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/l_next" /></receiver>
+        <receiver android:name=".HabitReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter></receiver>
+        <activity android:name=".PickActivity" android:exported="true" android:theme="@style/Ada.Transparente" android:excludeFromRecents="true"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter></activity>
+        <service android:name=".AssistantService" android:exported="true" android:label="ADA" android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <intent-filter><action android:name="android.service.voice.VoiceInteractionService" /></intent-filter>
+            <meta-data android:name="android.voice_interaction" android:resource="@xml/asistente" />
+        </service>
+        <service android:name=".AssistantSessionService" android:exported="true" android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <service android:name=".DictationService" android:exported="true" android:label="ADA">
+            <intent-filter><action android:name="android.speech.RecognitionService" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+            <meta-data android:name="android.speech" android:resource="@xml/dictado" />
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icono">#24112F</color>
+    <color name="fondo">#0C0A11</color>
+    <style name="Ada" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:colorAccent">#D9A3F5</item>
+        <item name="android:fontFamily">@font/outfit</item>
+        <item name="android:alertDialogTheme">@style/Ada.Dialogo</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Ada.Transparente">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+    <style name="Ada.Dialogo" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#D9A3F5</item>
+        <item name="android:fontFamily">@font/outfit</item>
+        <item name="android:windowBackground">@drawable/w_dialogo</item>
+        <item name="android:windowAnimationStyle">@style/Hoja</item>
+    </style>
+    <style name="Ada.Hoja" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#D9A3F5</item>
+        <item name="android:fontFamily">@font/outfit</item>
+    </style>
+    <style name="Hoja">
+        <item name="android:windowEnterAnimation">@anim/sube</item>
+        <item name="android:windowExitAnimation">@anim/baja</item>
+    </style>
+</resources>

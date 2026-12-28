@@ -1,0 +1,24 @@
+Fotos de la app. Todas de Unsplash, con la Unsplash License (https://unsplash.com/license): uso gratis, sin pedir permiso.
+Se recortaron y se achicaron.
+
+foto_m_01: Rod Long, https://unsplash.com/photos/YLMnqzvXyhU
+foto_m_02: Pascal Debrunner, https://unsplash.com/photos/43rqnV_ZfC4
+foto_m_03: Wadé, https://unsplash.com/photos/no3YzOg1_9k
+foto_m_04: Johannes Plenio, https://unsplash.com/photos/EOIToTneyZ4
+foto_m_05: Eugene Lagunov, https://unsplash.com/photos/dD7wg5G28hY
+foto_m_06: Paul Pastourmatzis, https://unsplash.com/photos/KT3WlrL_bsg
+foto_m_07: Andrew Svk, https://unsplash.com/photos/150fZ07GQqs
+foto_m_08: Chris Stenger, https://unsplash.com/photos/fvJwchRL6xw
+foto_m_09: Nikhil kumar, https://unsplash.com/photos/JdPHvI7VF0o
+foto_m_10: Spencer DeMera, https://unsplash.com/photos/PZoGiRu6GRI
+foto_m_11: Sum D, https://unsplash.com/photos/tkzp5hcvE5Q
+foto_m_12: Xiaoqian Shen, https://unsplash.com/photos/eZFBxu-A20s
+foto_c_sol: Tatiana Reusche, https://unsplash.com/photos/YJlizOF3ZS0
+foto_c_nubes: Nick Fewings, https://unsplash.com/photos/xbYbeaxLWHI
+foto_c_noche: Tyler Clemmensen, https://unsplash.com/photos/DQ_KYf1LF6E
+foto_c_nublado: Vita Leonis, https://unsplash.com/photos/ZfRMc1_RUuA
+foto_c_lluvia: Noah Silliman, https://unsplash.com/photos/i2J9jnvaAbU
+foto_c_tormenta: Tasos Mansour, https://unsplash.com/photos/_hGPdpyMV-8
+foto_c_nieve: Dillon Kydd, https://unsplash.com/photos/ffIIyc3EN58
+foto_c_niebla: Thomas Griesbeck, https://unsplash.com/photos/BS-Uxe8wU5Y
+foto_f_calma: Emma Harper, https://unsplash.com/photos/j3CjZYckM88

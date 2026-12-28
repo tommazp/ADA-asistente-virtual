@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manos_corto">Usar otras apps por vos</string>
+    <string name="preguntar">Preguntarle a ADA</string>
+    <string name="manos">Con este permiso puedo usar otras apps cuando me lo pedís. En la de Duet no toco nada. Leo la pantalla solo mientras cumplo un pedido. Te pregunto antes de usar cada app y antes de enviar, pagar, borrar o publicar. Nunca leo ni toco bancos, billeteras ni contraseñas.</string>
+    <string name="hablar">Hablar con ADA</string>
+    <string name="a_chamigo">Escribirle a Duet</string>
+    <string name="a_codigo">Pedirle a Claude Code</string>
+    <string name="w_orb">Hablar con ADA</string>
+    <string name="w_orb_d">Un toque y te escucho, sin abrir la app.</string>
+    <string name="w_bar">Atajos de ADA</string>
+    <string name="w_bar_d">Hablar, escribir, cámara, charla nueva y hábitos.</string>
+    <string name="w_habits">Hoy</string>
+    <string name="w_habits_d">Lo que toca ahora, bien grande, y abajo lo que sigue.</string>
+    <string name="w_one">De a uno</string>
+    <string name="w_one_d">Lo que toca ahora. Lo marcás y pasa al siguiente.</string>
+    <string name="w_pixel">Pixel art</string>
+    <string name="w_pixel_d">Un dibujo de ADA o tus hábitos, en cuadraditos.</string>
+    <string name="w_mood">Mi ánimo</string>
+    <string name="w_mood_d">Cinco caritas para anotar cómo estás.</string>
+    <string name="a_habitos">Mis hábitos</string>
+    <string name="a_nuevo">Charla nueva</string>
+    <string name="w_stack">Carrusel</string>
+    <string name="w_stack_d">Tu semana, el clima, tu ánimo y el año, que pasan solos o los girás vos.</string>
+    <string name="w_week">Mi semana</string>
+    <string name="w_week_d">Cuánto hiciste, en números de puntitos y barras.</string>
+    <string name="w_sky">El clima</string>
+    <string name="w_sky_d">Ahora, las próximas horas y los días que siguen.</string>
+    <string name="w_date">Reloj y calendario</string>
+    <string name="w_date_d">La hora, con el mes y el año en puntitos.</string>
+    <string name="l_ring">Hoy, en anillo</string>
+    <string name="l_ring_d">Cuánto hiciste hoy.</string>
+    <string name="l_sky">Clima</string>
+    <string name="l_sky_d">La temperatura de ahora.</string>
+    <string name="l_talk">Hablar con ADA</string>
+    <string name="l_talk_d">Un toque y te escucho.</string>
+    <string name="l_week">Mi semana</string>
+    <string name="l_week_d">El porcentaje y las siete barras.</string>
+    <string name="l_next">Lo que sigue</string>
+    <string name="l_next_d">Lo próximo de hoy.</string>
+    <string name="w_duet">Voz de Duet</string>
+    <string name="w_duet_d">Un toque y vas a hablar con Duet.</string>
+    <string name="l_duet">Voz de Duet</string>
+    <string name="l_duet_d">Un toque y vas a hablar con Duet.</string>
+</resources>

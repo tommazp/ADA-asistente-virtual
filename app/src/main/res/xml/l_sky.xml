@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:minWidth="56dp" android:minHeight="56dp" android:updatePeriodMillis="7200000" android:initialLayout="@layout/l_art" android:previewLayout="@layout/l_art" android:description="@string/l_sky_d" android:resizeMode="none" android:widgetCategory="keyguard"
+    app:targetHost="lockAndAod" app:widgetStyle="colorful|monotone" app:lockWidgetSize="tiny" app:monotoneWidgetSize="tiny" app:initialLayoutTiny="@layout/l_art" app:previewLayoutTiny="@layout/l_art" app:monotoneInitialLayoutTiny="@layout/l_art" app:monotonePreviewLayoutTiny="@layout/l_art"/>

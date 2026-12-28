@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="hablar" android:icon="@drawable/ic_mic_a" android:shortcutShortLabel="@string/hablar"><intent android:action="app.ada.movil.HABLAR" android:targetPackage="app.ada.movil" android:targetClass="app.ada.movil.MainActivity" /></shortcut>
+    <shortcut android:shortcutId="habitos" android:icon="@drawable/ic_habits_a" android:shortcutShortLabel="@string/a_habitos"><intent android:action="app.ada.movil.HABITOS" android:targetPackage="app.ada.movil" android:targetClass="app.ada.movil.MainActivity" /></shortcut>
+    <shortcut android:shortcutId="nuevo" android:icon="@drawable/ic_new_a" android:shortcutShortLabel="@string/a_nuevo"><intent android:action="app.ada.movil.NUEVO" android:targetPackage="app.ada.movil" android:targetClass="app.ada.movil.MainActivity" /></shortcut>
+    <shortcut android:shortcutId="chamigo" android:icon="@drawable/ic_send_a" android:shortcutShortLabel="@string/a_chamigo"><intent android:action="app.ada.movil.CHAMIGO" android:targetPackage="app.ada.movil" android:targetClass="app.ada.movil.MainActivity" /></shortcut>
+    <shortcut android:shortcutId="codigo" android:icon="@drawable/ic_laptop_a" android:shortcutShortLabel="@string/a_codigo"><intent android:action="app.ada.movil.CODIGO" android:targetPackage="app.ada.movil" android:targetClass="app.ada.movil.MainActivity" /></shortcut>
+</shortcuts>

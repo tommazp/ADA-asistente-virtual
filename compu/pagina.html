@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADA en esta compu</title>
+<style>
+:root{color-scheme:dark;--ink:#0e0d0b;--panel:#1c1a16;--edge:#38342b;--cream:#f4ecd8;--soft:#b5ac98;--gold:#e0b23c;--bad:#ff9c8a}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--cream);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:620px;margin:0 auto;padding:40px 20px 64px}h1{font-size:30px;font-weight:600;margin:0 0 4px;line-height:1.2}h2{font-size:20px;font-weight:600;margin:36px 0 8px}
+p{margin:8px 0}.s{color:var(--soft)}label{display:block;margin:14px 0 6px;color:var(--soft);font-size:15px}
+input:not([type=checkbox]){width:100%;padding:12px 14px;font:inherit;color:var(--cream);background:var(--panel);border:1px solid #6f6755;border-radius:12px}
+button{font:inherit;min-height:46px;padding:8px 22px;border-radius:23px;border:1px solid var(--edge);background:var(--panel);color:var(--cream);cursor:pointer}button.m{background:var(--gold);color:#1c1503;border-color:var(--gold);font-weight:600}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.r{display:flex;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--edge);margin:0;color:var(--cream);font-size:17px;cursor:pointer}.r span{flex:1}.r small{display:block;color:var(--soft);font-size:15px}.r input{width:22px;height:22px;accent-color:var(--gold);flex:none}
+#e{font-size:18px;margin:18px 0;padding:14px 16px;background:var(--panel);border:1px solid var(--edge);border-radius:14px}.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}summary{cursor:pointer;color:var(--soft);margin-top:16px;padding:6px 0}[hidden]{display:none!important}.x{color:var(--bad)}code{word-break:break-all}
+</style><main>
+<h1>ADA en esta compu</h1><p class="s">Deja que tu teléfono la maneje. Solo el tuyo: lo que viaja va cifrado con el código de tus equipos.</p>
+<div id="e" role="status">Un segundo…</div>
+<form id="f" hidden>
+<div id="n"><label for="l">Enlace del teléfono (en ADA: Mis equipos, Compartir el enlace)</label><input id="l" autocomplete="off" spellcheck="false" placeholder="ADA1.…">
+<details><summary>Escribir los datos a mano</summary><label for="u">Dirección del proyecto</label><input id="u" autocomplete="off" placeholder="https://abcd.supabase.co"><label for="k">Clave pública</label><input id="k" autocomplete="off" spellcheck="false"><label for="c">Código de tus equipos</label><input id="c" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"></details></div>
+<label for="m">Correo de tu cuenta de Supabase para ADA</label><input id="m" type="email" autocomplete="username" required>
+<label for="p">Contraseña (se usa una vez y no se guarda)</label><input id="p" type="password" autocomplete="current-password" required>
+<label for="a">Cómo se llama esta compu</label><input id="a" maxlength="40" autocomplete="off">
+<p id="x" class="x" role="alert"></p><div class="b"><button class="m" id="g">Vincular</button><button type="button" id="o" hidden>Usar otro enlace</button></div></form>
+<section id="v" hidden><h2>Qué puede hacer</h2><div id="q"></div><p class="s">Además puede abrir y cerrar programas, y manejar la música y el volumen. El teléfono pide confirmación antes de lo delicado, salvo que ahí hayas elegido que no pregunte.</p></section>
+<h2>Este programa</h2><div id="w"></div><p class="s">Sigue andando aunque cierres esta página. Para volver acá, abrilo de nuevo.</p>
+<div class="b"><button id="d" hidden>Desvincular esta compu</button><button id="z">Cerrar ADA</button></div>
+</main><script>
+const $=i=>document.getElementById(i),post=(q,b={})=>fetch(q,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());let first=true,other=false,ended=false
+function check(t,d,on,f,off){const l=document.createElement('label'),s=document.createElement('span'),i=document.createElement('input');l.className='r';i.type='checkbox';i.checked=on;s.textContent=t;if(d){const m=document.createElement('small');m.textContent=d;s.append(m)}i.onchange=async()=>{const r=await f(i.checked).catch(()=>({error:1}));if(r.error)i.checked=!i.checked};l.append(s,i);return l}
+async function see(){if(ended)return;let j;try{j=await(await fetch('estado')).json()}catch{$('e').textContent='El programa está cerrado.';return}
+const on=j.estado!=='salida';$('e').textContent={conectada:'Conectada. Ya la podés manejar desde el teléfono.',conectando:'Conectando…',esperando:'Sin conexión por ahora; sigo probando. '}[j.estado]||(j.detalle?'':'Todavía no está vinculada.');if(j.detalle)$('e').textContent+=j.detalle
+$('f').hidden=on;$('v').hidden=!on;$('d').hidden=!j.vinculada;$('n').hidden=j.vinculada&&!other;$('o').hidden=!j.vinculada||other;$('g').textContent=j.vinculada&&!other?'Entrar':'Vincular'
+if(first){first=false;$('a').value=j.nombre;$('q').replaceChildren(...j.permisos.map(p=>check(p.titulo,p.detalle,p.si,v=>post('permiso',{id:p.id,si:v?'1':'0'}))));if(j.puedeArrancar)$('w').append(check('Arrancar con Windows','Antes dejalo en una carpeta fija. Ahora está en '+j.ruta,j.arranca,v=>post('arranque',{si:v?'1':'0'})))}}
+$('f').onsubmit=async e=>{e.preventDefault();$('x').textContent='';$('g').disabled=true;try{const r=await post('entrar',{enlace:$('l').value,url:$('u').value,clave:$('k').value,codigo:$('c').value,correo:$('m').value,contrasena:$('p').value,nombre:$('a').value});if(r.error)$('x').textContent=r.error;else{for(const i of 'lukcp')$(i).value='';other=false}}catch{$('x').textContent='El programa no contesta.'}$('g').disabled=false;see()}
+$('o').onclick=()=>{other=true;see()};$('d').onclick=async()=>{if(confirm('¿Desvincular esta compu? El teléfono deja de poder manejarla.')){await post('salir');see()}}
+$('z').onclick=async()=>{await post('cerrar').catch(()=>0);ended=true;$('e').textContent='ADA se cerró. Podés cerrar esta página.'}
+see();setInterval(see,2500)
+</script></html>

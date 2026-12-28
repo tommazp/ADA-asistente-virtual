@@ -1,0 +1,41 @@
+# Código y materiales de otros
+
+## Adaptado dentro de ADA
+
+### JetOverlay
+- https://github.com/YazanAesmael/JetOverlay, commit 74e9d9d (2.0.0). Licencia Apache 2.0.
+- Dónde: `Place` en `app/src/main/java/app/ada/movil/core/Bubbles.kt`.
+- De dónde: `PositionClamp`, `OverlayPlacement` y `DragTracker`.
+- Cambios: reescrito en un solo objeto, sin Compose; la posición se guarda como fracción de la pantalla.
+- Texto de la licencia: `docs/licencias/JetOverlay-APACHE-2.0.txt`.
+
+### expo-floating-bubble-overlay
+- https://github.com/VMichael1999/expo-floating-bubble-overlay, commit 93b9d06. Licencia MIT, Copyright (c) 2026 Michael Valdiviezo.
+- Dónde: el arrastre, el imán a los costados y la X, en `app/src/main/java/app/ada/movil/Bubble.kt`.
+- De dónde: `BubbleView.kt`.
+- Cambios: reescrito para una ventana que cambia de forma, sin React Native.
+- Texto de la licencia: `docs/licencias/expo-floating-bubble-overlay-MIT.txt`.
+
+## Usado como biblioteca
+
+### sherpa-onnx 1.13.8
+- https://github.com/k2-fsa/sherpa-onnx. Licencia Apache 2.0. Sin cambios (`app/libs/sherpa-onnx.aar`).
+
+### 3D-Speaker CAM++ (modelo)
+- https://github.com/modelscope/3D-Speaker, convertido a ONNX por k2-fsa/sherpa-onnx. Licencia Apache 2.0.
+- Dónde: `app/src/main/assets/asr/hablante.onnx`, archivo `3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx`, sin cambios.
+- Texto de la licencia: `docs/licencias/3D-Speaker-APACHE-2.0.txt`.
+
+## Logos de otros servicios
+
+- Dónde: `app/src/main/res/drawable-nodpi/mk_*.webp` y `app/src/main/res/drawable/src_*.xml`.
+- De dónde: lobehub/lobe-icons (`@lobehub/icons-static-svg`, licencia MIT, Copyright (c) 2023 LobeHub), simple-icons (CC0 1.0) y, los que faltaban, el ícono público de cada servicio.
+- Texto de la licencia: `docs/licencias/lobe-icons-MIT.txt`.
+- Cada logo es marca de su dueño. Están solo para reconocer a qué servicio se conecta o de dónde sale la música.
+
+## Solo ideas, sin código
+
+- jini (MIT): la tarjeta de confirmación que queda trabada después de contestar.
+- OmniBabel (MIT): separar texto firme de texto provisorio.
+
+La lista completa de lo revisado está en `docs/overlay/OPEN_SOURCE_RESEARCH.md`.

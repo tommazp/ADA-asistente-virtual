@@ -1,0 +1,27 @@
+# Lo que se arma solo
+build/
+.gradle/
+.kotlin/
+entrega/
+*.apk
+*.adamini
+*.zip
+*.exe
+__pycache__/
+*.log
+.idea/
+*.iml
+local.properties
+
+# La firma y las claves: nunca
+*.jks
+*.keystore
+firma.properties
+.env
+.env.*
+*.pem
+*.p12
+
+# Se bajan con herramientas/modelos.sh
+*.onnx
+*.aar
