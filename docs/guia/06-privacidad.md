@@ -55,8 +55,8 @@ Una página, un correo, un aviso o una pantalla pueden traer frases escritas par
 | Asistente del teléfono | Botón de asistente, ver la pantalla y arrancar sola | Opcional |
 | Batería sin restricciones | Que Android no la cierre | Recomendado |
 | Calendario | Leer la agenda | Opcional |
-| Acceso a notificaciones | Saber qué suena y «Qué me perdí», solo de las apps elegidas | Opcional |
-| Accesibilidad | Manejar otras apps | Opcional |
+| Acceso a notificaciones | Saber qué suena. En la variante Manos, también «Qué me perdí», solo de las apps elegidas | Opcional |
+| Accesibilidad | Manejar otras apps, solo en la variante Manos | Opcional |
 | Uso de apps, salud, Bluetooth | Estado del teléfono, pasos y sueño, auriculares | Opcional |
 | Instalar apps | Actualizarse con un archivo | Opcional |
 

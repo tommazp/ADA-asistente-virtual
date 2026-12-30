@@ -9,7 +9,7 @@ Por debajo junta cuatro cosas:
 1. **Un oído**, que reconoce la voz dentro del teléfono, sin mandar el audio a ningún lado.
 2. **Un cerebro prestado**: varias inteligencias artificiales gratis. Si una falla o se queda sin cupo, sigue otra con la misma charla.
 3. **Una voz**, que puede ser una descargada, la del teléfono o una de un servicio.
-4. **Unas manos**: más de cincuenta acciones, desde prender la linterna hasta armar un documento.
+4. **Unas manos**: 66 acciones, desde prender la linterna hasta armar un documento.
 
 ## Cómo es
 

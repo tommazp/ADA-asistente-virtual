@@ -12,7 +12,7 @@ Las frases son ejemplos: se le puede hablar de otras maneras. Todo se pide habla
 | Estado | «¿Cuánta batería queda?», «¿por qué anda lento?» |
 | Dejar un número marcado | «Marcá al consultorio» (falta tocar llamar) |
 | Mirar la pantalla | «¿Qué dice acá?», «explicame esto» |
-| Manejar otras apps | Con permiso de Accesibilidad, y pregunta app por app |
+| Manejar otras apps | Solo en la variante [Manos](11-ajustes-y-catalogo.md), con Accesibilidad, y pregunta app por app |
 
 ## Música y videos
 
