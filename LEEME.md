@@ -1,6 +1,6 @@
 # ADA para Android
 
-Asistente por voz que escucha todo el tiempo, aunque la app esté cerrada. Decís «Che, ADA» y contesta.
+Asistente por voz para el teléfono, aunque la app esté cerrada. Decís «Che, ADA» y contesta, o la llamás con un toque si preferís tener el micrófono cerrado.
 
 ## Instalar
 
@@ -9,6 +9,32 @@ Asistente por voz que escucha todo el tiempo, aunque la app esté cerrada. Decí
 3. En **Inteligencias artificiales** tocá una de la lista, pegá su clave y tocá **Probar**. Con una alcanza; con dos o tres casi nunca se corta.
 
 Si Android marca algún permiso como «configuración restringida»: Ajustes › Apps › ADA › ⋮ › Permitir configuración restringida.
+
+Qué cambió en cada versión: [CHANGELOG.md](CHANGELOG.md). Cómo armar el instalador, actualizar y volver atrás: [docs/quality/RELEASE.md](docs/quality/RELEASE.md).
+
+## La llamada y el audio (7.2)
+
+Vale para los dos modos de charla: Clásica (`AdaService.kt`, `core/Listener.kt`) y En vivo (`Vivo.kt`, `core/Live.kt`).
+
+- **Interrumpirla**: hablale encima y se calla. Con un «ajá» sigue. Medido con 36 interrupciones cortas de voces sintéticas, en silencio y con parlante bajo, medio y fuerte: antes callaba en 16 a 19 de 36; ahora, en 29 a 32. Tarda unos 0,8 s. No se interrumpió sola en ningún minuto de prueba. Lo que más se le escapa es una sola palabra muy corta, de menos de 0,3 s.
+- **Dejar terminar**: espera más si la frase quedó abierta. Se corre con «Cuánto te espero antes de contestar».
+- **Terminar la llamada**: «chau», «gracias, ADA», «cortá», «dejá de escuchar» o el botón. El silencio no la corta. Con «Seguir la charla» apagada contesta una cosa y corta.
+- **Volumen** (`Voice.kt`): lo que suena baja solo mientras se oye a ADA.
+- **Acciones calladas** (`core/Hushed.kt`): cada herramienta dice cómo salió: se nota solo, hay que contarlo, falló o falta algo. De eso depende si habla, no de cómo empieza la frase.
+- **Cómo te llamo** (Ajustes, Cómo me comporto): «Siempre atenta», o «Sin micrófono hasta que te llame».
+
+### Llamarla con el micrófono cerrado
+
+| Desde | Funciona | Detalle |
+|---|---|---|
+| Botón o gesto de asistente | sí | ADA tiene que ser la asistente del teléfono |
+| Widget Hablar, pestaña del costado, burbuja, aviso | sí | El aviso trae «Hablar» en este modo |
+| Ajuste rápido | sí | Abre la app; bloqueado, pide desbloquear primero |
+| Botón de los auriculares | depende | Solo si los auriculares mandan la orden de asistente, casi siempre con una pulsación larga. El toque corto es de la música y ADA no se lo saca |
+
+Android solo deja abrir el micrófono a un servicio que haya arrancado con la app a la vista, desde un widget o un aviso, o si la app es la asistente elegida ([documentación](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start)). Por eso el servicio queda encendido, sin crear ningún `AudioRecord`, y al llamarla solo falta abrirlo. Si Android cierra el servicio y ADA no es la asistente, hace falta un toque para volver a prenderla.
+
+El puntito verde no se puede ni se intenta ocultar. La detección de «Ok Google» usa un permiso reservado a apps de fábrica.
 
 ## Claves gratis
 
@@ -26,7 +52,7 @@ Se guardan cifradas en el teléfono con el Android Keystore. Usá una sola cuent
 
 Un pedido con acciones o búsquedas gasta dos o más del cupo. Si no querés que nadie entrene con tus datos, activá «Evitar proveedores que entrenan con mis datos»: deja Groq, Cloudflare y Claude.
 
-Claude contesta solo si cargás su clave, y viene última en la lista. Apagala ahí mismo si no querés que gaste saldo cuando las gratis se terminan.
+Claude contesta solo si la elegís a mano, con el botón del modelo o diciendo «usá Claude». Cuando se terminan las gratis no la usa de reemplazo, y tampoco para lo que hace de fondo.
 
 Las claves nuevas de Gemini empiezan con `AQ.` y tardan hasta un minuto en activarse: si «Probar» dice «Clave inválida» recién creada, esperá y probá otra vez.
 
@@ -91,124 +117,6 @@ Duet y ADA se dejan mensajes en tu Supabase. ADA no toca nada en la app de Duet,
 - **Copia en un archivo**: en Ajustes, cifrada con una contraseña tuya. Las claves no van. Sin la contraseña no se puede abrir.
 - **Atajos**: botón en los ajustes rápidos de Android, «Preguntarle a ADA» al seleccionar texto, atajos propios en la pantalla de inicio, mantener apretada la burbuja para que mire la pantalla y el botón de los auriculares si el teléfono la deja elegir como asistente de voz.
 
-## Lo nuevo de la 2.6
-
-- **Barra de abajo**: Charla, Mi día y Tareas; aparte, la computadora. Mi día y Hábitos comparten botón y se elige arriba.
-- **Todo a mano**: el círculo de arriba en la charla abre una pantalla con todas las funciones y tus atajos.
-- **Menú**: charla nueva, buscar, la estrella de favoritos y las charlas. Abajo, apagar y ajustes.
-- **Widgets**: «Hoy» y «De a uno» muestran lo que toca; al tocar Listo pasan solos al siguiente. La flecha salta sin marcar y la otra deshace. «De a uno» también se puede dejar fijo en un hábito.
-- **Pixel art y ASCII**: «dibujame un gato en pixel art», «haceme un gráfico de mis hábitos», «ponelo en el widget». Lo dibujado queda en Pixel art. Los animados se mueven también en el widget.
-- **Llamados**: primero se escribe y después se dice cuatro veces. ADA guarda cómo suena y también lo que transcribe mal, así lo reconoce igual.
-- **Test de transcripción**: decí o escribí `test_transcript`. Se leen diez frases y, si querés, palabras propias. ADA elige el ritmo con el que mejor entiende (`core/Ear.kt`) y aprende correcciones, que se ven y se quitan ahí mismo. El modelo de voz no se vuelve a entrenar y no se guarda ninguna grabación.
-
-## Lo nuevo de la 2.7
-
-- **Todo a mano** ahora es un collage: tu semana, tu día, el clima, el ánimo, el año y el pixel art dibujados con lo tuyo, frases de ejemplo que se mandan al tocarlas, botones y tus atajos, de distintos tamaños (`Collage.kt`, `Cuadros.kt`).
-- **Widgets nuevos**: «Carrusel», que va pasando solo; «Mi semana»; «El clima»; y «Reloj y calendario». Se acomodan al tamaño. El de atajos, más alto, suma frases de ejemplo; el de ánimo, la curva de dos semanas. En «Widgets y atajos» se ve una muestra de cada uno.
-- **Pantalla de bloqueo**: cinco widgets chicos para el lugar que Samsung deja debajo del reloj (Android 15 o más nuevo) y una tarjeta fija que se prende en «Widgets y atajos». Los nombres de hábitos y recordatorios no se ven ahí salvo que lo permitas.
-  - Lo que lee Samsung está en `res/values/samsung.xml`. No hay documentación oficial pública de eso: sale de lo que se sabe de One UI 7 y falta probarlo en un teléfono.
-- **El clima** se pide a Open-Meteo como mucho cada media hora, y los widgets que lo muestran lo renuevan cada dos horas. El último pronóstico queda guardado en el teléfono.
-
-## Lo nuevo de la 2.8
-
-- **Marca**: el logo nuevo está dibujado como vector (`ic_ada.xml`, `ic_front.xml`), así se ve nítido en cualquier tamaño. En el panel lateral va blanco, con «ada» al lado en letra fina, centrada con el logo (`Brand.lockup`). El ícono de la app es el logo blanco sobre el degradé.
-- **Letra**: Outfit en toda la app (`res/font`, `Marca.kt`). Licencia SIL Open Font 1.1, en `assets/licencias/Outfit-OFL.txt`. En los widgets la llevan los dibujos; los textos sueltos usan la del teléfono, porque Android no deja otra ahí.
-- **Color «ADA, violeta y rosa»**: el de fábrica, sacado del degradé. Si ya habías elegido uno, queda el tuyo; se cambia en Ajustes › Color y letra.
-- **Tus números** (`Numeros.kt`), al lado de Mi día y Hábitos: semana, mes y año. Compara contra la misma cantidad de días del tramo anterior. El mes es un calendario que se toca, y el año, una tarjeta por mes con un paisaje dibujado según las estaciones del hemisferio sur.
-- **Movimiento** (`Marca.kt`): las hojas suben, se cierran arrastrando la manija y desenfocan lo de atrás (Android 12 o más nuevo); los números giran hasta su valor; la marca de los selectores se desliza. Si en el teléfono está activado «Quitar animaciones», no se mueve nada.
-
-## Lo nuevo de la 3.0
-
-- **Cambiar de sección** (`Paso.kt`): la página se desliza para el lado del botón que tocaste y recién después lo de adentro aparece de abajo hacia arriba. Vale para la barra de abajo, para Mi día, Hábitos y Números, para Semana, Mes y Año, y para pasar de un mes a otro. Con «quitar animaciones» del teléfono, cambia de una.
-- **La barra de abajo** (`Barra.kt`): la sección elegida se estira, dice su nombre y se ilumina con el color de la app; de las demás se ve solo el ícono; al cambiar, la luz pasa de una a otra.
-- **El saludo cambia solo** (`core/Hellos.kt`): más de cien frases según la hora, el día y las fechas de acá, y también según tus hábitos, tu próximo evento, el pronóstico, tu ánimo, charlas de antes y fechas que le hayas contado, como un cumpleaños. No repite las últimas 30 y tocándola sale otra. Se elige en el teléfono, sin gastar IA ni mandar nada.
-- **El panel del costado** es como las hojas que suben: suelto de los bordes, con la luz que se mueve y cambia de color, y lo de atrás fuera de foco. Lo de adentro aparece subiendo cuando el panel ya entró.
-
-## Lo nuevo de la 2.9
-
-- **La isla de la cámara** (hasta la 3.2; ahora es la pestaña del costado): el negro del recorte se estira y muestra la charla en vivo, las preguntas de sí o no, los avisos de ADA con sus botones, la concentración con su cuenta regresiva, la música, la carga y, si se deja siempre a mano, la semana y lo que sigue. Mide sola dónde está la cámara. Se prende por partes en Ajustes › La pestaña del costado.
-  - Usa el permiso «Aparecer encima», el mismo de la burbuja. Está solo con el teléfono desbloqueado y ADA despierta; si no, salen la burbuja y las notificaciones de siempre.
-  - La barra de estado de Android queda por encima y se lleva sus toques: la pastilla se toca justo debajo de la cámara, o se desliza hacia abajo.
-  - El aviso que sale en la isla queda igual en las notificaciones, pero callado, para no sonar dos veces.
-  - Reproductor (3.6): la tapa va de fondo y el negro del borde se funde en ella en tres cuartos del panel. Barra de tiempo, me gusta y descargar usan lo que ofrece la app que suena (`core/Deck.kt`); si no ofrece me gusta, se guarda en la lista de ADA, y si no ofrece descargar, el segundo toque abre la app. El panel (`Island.Player`) es siempre el mismo y solo cambia lo necesario, para no parpadear. Usándolo no se cierra.
-  - El nombre del tema y la tapa del disco piden el acceso «ADA, qué suena» (`Suena.kt`; solo en las versiones armadas con `-Pmusica` o `-Pmanos`, porque Play Protect puede bloquear la instalación). Android lo llama acceso a notificaciones, pero ADA pide no recibir ninguna. Los botones andan igual sin él.
-- **Concentrarme** sigue corriendo al salir de la app, se puede pausar y ADA no saca charla mientras tanto.
-- **La burbuja** sale cuando se la pide desde la isla, para escribir o ver algo en grande.
-
-## Lo nuevo de la 3.1
-
-- **Reconocer canciones**, hablando o escribiendo: «¿qué canción es esta?», «te tarareo una canción», o una parte de la letra. Escucha 10 segundos (12 si tarareás). Muestra hasta cuatro opciones con botones para escuchar en YouTube Music, guardar en la lista «Canciones» de ADA y saber más. Después se puede seguir con «ponela», «guardá la segunda» o «contame de la primera».
-  - `core/Tune.kt` reconoce y ordena, `Cancion.kt` graba y dibuja las tarjetas, `AdaService.tune` presta el micrófono.
-  - Lo que está sonando lo reconoce AudD. Sin clave usa el acceso de prueba que documentan, unas 10 veces por día. Los tarareos los escucha Gemini y pueden fallar; con ACRCloud (prueba de 14 días y después pago) compara la melodía.
-  - Las canciones se comprueban en Deezer, que también da la tapa y cuán escuchadas son, y la letra en LRCLIB. Ninguna de las dos lleva clave.
-  - El audio sale del teléfono solo cuando lo pedís y después de decir que sí la primera vez. No se guarda.
-  - Se miró Audile (GPL-3.0) para conocer los servicios. No se copió código, ni se usa su acceso no oficial a Shazam.
-- **Widgets que se pasan con el dedo**, para arriba y para abajo: Carrusel, Reloj y calendario, y las frases de Atajos. De costado no se puede: Android reserva ese gesto para cambiar de página. Necesita Android 12 o más nuevo; en los anteriores siguen pasando solos.
-
-## Lo nuevo de la 3.5
-
-- **La pestaña va a donde quieras**: a los cuatro lados, a las cuatro esquinas o suelta. Al acercarla a un borde se pega sola, y las puntas se acomodan al lado. Cerrada es toda negra; abierta tiene color en la esquina contraria al borde. «Más opciones» suma atajos hacia abajo. Se quitó la linterna.
-- **Panel de música**: tapa grande con los colores del panel a juego, de qué app sale con su logo en gris y, si hay auriculares, su nombre y batería.
-  - El título, la tapa y la app de cualquier música necesitan el acceso «ADA, qué suena»: el panel de música lo ofrece. Sin él se saben solo de lo que ella puso.
-  - La batería pide el permiso de Bluetooth. La de cada lado Android la reserva a las apps del sistema: si el teléfono no la entrega, sale la del conjunto. Está en `Auris.kt`.
-- **Estado del celular**: memoria, procesador, batería, temperatura y almacenamiento en vivo, y qué lo está frenando. Está en Todo a mano, en la pestaña, o preguntando «¿cómo anda el celular?».
-  - Muestra las apps que quedaron abiertas para cerrarlas. Desde Android 14 ninguna app puede cerrar procesos de otra: la liviana te lleva a «Forzar detención» y la completa, con Accesibilidad, lo toca ella después de preguntarte. También por voz: «cerrá Instagram».
-  - Android esconde el uso exacto del procesador: se ve la velocidad de los núcleos, si el teléfono la muestra. Está en `Pulso.kt` y `core/Vitals.kt`.
-- **Los cambios de pantalla son escalonados**: todo entra de costado, cada bloque con su propia demora, recorrido y tamaño, y lo de adentro un instante después. Sigue siendo rápido.
-- **La pestaña se puede esconder en una barrita gris**: con «Ocultar» queda una rayita fina en el borde. Tocala y se abre el menú; ahí mismo «Mostrar» trae de vuelta la pestaña. Queda así hasta que la cambies.
-- **El logo con sus colores** está en el botón redondo de arriba. El saludo va centrado y cambia cada vez que entrás o abrís una charla, a veces con tu nombre.
-- **Tres filas de atajos** en la charla vacía, sin fin: la de arriba y la de abajo van a la izquierda, la del medio a la derecha. Si movés una, las otras van para el otro lado, más despacio.
-- **Botones con luz** en toda la app, como el de la barra de la charla.
-- **Conexiones con los logos de cada servicio**, también en el carrusel de arriba.
-- **Tu correo y tu GitHub.** El correo usa una contraseña de aplicación (Gmail; Outlook no lo permite). GitHub, un token. Antes de mandar o cambiar algo, pregunta.
-- **Otras apps por MCP**: Notion, Canva, Todoist, Linear, ClickUp, Jira, Hugging Face o la dirección de otra. Se entra en la página de la app. Está en `core/Mcp.kt` y `Apps.kt`.
-- **Widget de Duet** para el inicio y para el bloqueo. Abre Duet; el modo de voz no tiene una entrada documentada.
-- **Carrusel**: pasa solo y, a mano, con las flechas. El dedo de costado lo usa la pantalla de inicio.
-
-## Lo nuevo de la 3.4.1
-
-- **Botones de la llamada nuevos**, dentro y fuera de la app: teclado a la izquierda, micrófono liso al centro con un aro que late con la voz, y la equis a la derecha. El micrófono se apaga un poco mientras ADA piensa.
-
-## Lo nuevo de la 3.4
-
-- **Hablar fuera de la app.** La pestaña de la izquierda se hunde en el borde. Abajo aparecen Chat, el micrófono y Colgar, y arriba de ellos un globo oscuro con letras blancas: primero lo que vas diciendo, después lo que contesta ADA. Al terminar, la pestaña vuelve. Si la respuesta trae imágenes o enlaces, queda abierta para mirarlos.
-- **Ya no queda la luz prendida** al entrar a la app después de cortar afuera.
-- **Habla de corrido.** Mide cuánto tarda este teléfono en armar la voz y con eso decide el largo de cada tramo y cuánto esperar antes de arrancar. Las listas van seguidas. En un teléfono lento puede tardar un poco más en empezar, a cambio de no frenarse en el medio.
-- **Sin «A ver».** Contesta directo. Solo si una búsqueda o la respuesta tardan de verdad dice algo como «Esperame un chiquito» o «Bancame un toque», una sola vez.
-- **Corta cuando te despedís**, también con «no, no, chau, chau», «me las tomo», «nos re vimos» o un chau que el oído escribió mal. Si ella misma te contesta despidiéndose, también corta.
-- **Reconoce mejor los llamados que le enseñaste**, si varias de tus grabaciones coinciden.
-- **La pestaña queda puesta** al apagar y prender la pantalla, y cada pocos segundos revisa que siga ahí.
-- **Micrófono con la pantalla apagada.** Si Android u otra app lo silencian, lo vuelve a pedir y lo anota en el informe.
-
-## Lo nuevo de la 3.3.1
-
-- La pestaña del costado es solo negra, sin el borde claro.
-- **La pestaña vuelve sola** al desbloquear y al reiniciar (`Dormida.kt`). Tras un reinicio, si ADA no es la asistente del teléfono, espera al desbloqueo y recién ahí abre el micrófono. Pide «Aparecer encima».
-- **Apagar ADA** está en el menú de la pestaña, y ya no en el aviso.
-- **Actualizaciones chicas** (`Nueva.kt`, `core/Mini.kt`): un archivo `.adamini` de unos 2 MB trae solo lo que cambió. Se toca en Mis archivos (desde la 3.5.1), se le comparte a ADA o se elige en Ajustes › Actualizarme. Si algo falla, un cartel dice qué pasó y qué hacer. ADA rearma el instalador con el que ya tiene, comprueba que quede idéntico y Android pregunta antes de instalar.
-  - Sirve de una versión justa a otra, y de la misma variante. Si cambian los modelos de voz, el archivo pesa más.
-  - Se arma con `AAPT2=… python3 -I herramientas/mini.py viejo.apk nuevo.apk salida.adamini`. Hace falta el instalador viejo tal cual se entregó: guardalo.
-
-## Lo nuevo de la 3.3
-
-- **La pestaña del costado** (`Isla.kt`) reemplaza a la isla de la cámara, que se chocaba con las pastillas de Android. Va pegada al borde izquierdo, a un cuarto de la pantalla desde arriba. Cerrada muestra todo parado: el ícono arriba y las barritas, los minutos o la batería abajo.
-  - Al tocarla se abre en columna: lo que está pasando con sus botones, cuatro atajos (los mismos que se eligen para el widget) y un minimenú con Hablar, Concentrarme, Linterna, Abrir ADA y Ocultar (deja una barrita gris). En una charla, los atajos salen con el botón de la grilla.
-  - Deslizar hacia la izquierda la guarda, y arrastrarla cerrada la sube o la baja. Ahora viene siempre a mano; se cambia en Ajustes › La pestaña del costado.
-  - Con el teléfono acostado también va a la izquierda: abierta se reparte en columnas y se corre de la cámara, esté de un lado o del otro.
-  - No sale con el teléfono bloqueado. Dentro de la app solo aparece para avisos, la carga y la charla fuera de la pantalla de Chat.
-- **El aviso de que ADA escucha** es uno solo, mudo y mínimo; ya no se hace pasar por llamada. Android obliga a ponerlo y solo deja que lo saque la persona: con «Sacar este aviso» en el mismo aviso, o en Ajustes › Para escucharte siempre. Si se desliza, no vuelve hasta que ADA arranque de nuevo. El punto verde del micrófono es de Android y no se puede sacar.
-- **La lluvia que se muestra es la que falta**: antes era la de todo el día, y podía decir «Despejado» con 96% de lluvia ya pasada.
-
-## Lo nuevo de la 3.2
-
-- **Todo a mano sale del logo** (`Iris` y `Turn.orb`, en `Paso.kt`): el botón se agranda como un rectángulo de bordes redondeados que se va poniendo negro. El contenido aparece recién cuando tapó toda la pantalla. Al salir, el contenido sube y se desvanece, y después el rectángulo se achica hasta volver a ser el botón. Los otros botones de la barra corren la pantalla hacia la derecha.
-- **La llamada en la charla** (`Llamada.kt`): el cuadro de mensaje se achica hasta ser el botón de teclado, el micrófono pasa al centro y aparece la X. Un anillo de puntos se mueve con la voz y las palabras se encienden una por una. Cuando ADA contesta, vuelve la conversación.
-- **La luz llega hasta la mitad** (`core/Aura.kt`, `Halo.kt`): sube desde abajo y deja libre la parte de arriba, donde está la isla. Fuera de la app, sin isla ni burbuja, el anillo de puntos y el texto van en la mitad de abajo.
-- **Fotos de verdad** (`Fotos.kt`): una por mes en Números, una por cada cielo en Mi día, en el cuadro del clima y en su widget, y una en Respirar. Son de Unsplash; de quién es cada una está en `assets/licencias/Fotos.txt`. Siguen siendo dibujos los íconos, los gráficos, el logo y el pixel art.
-- **Pasar rápido de una sección a otra**: si se toca otro botón antes de que termine la animación, la siguiente sale enseguida y dura menos de la mitad.
-- **El cartel de Mi día se mueve**: detrás del texto hay una foto del cielo que toca según el pronóstico, con un movimiento lento de cámara. El pronóstico guardado ya está al abrir, así que no se rearma a mitad de la animación. Las luces también se mueven en Hábitos y Números.
-- **Símbolos en la charla** (`core/Signs.kt`): «96 por ciento» se ve 96%, «23 grados», 23°, y «2 más 2 es 4», 2 + 2 = 4. También plata y medidas. La voz sigue leyendo las palabras.
-
 ## La barrita y las pantallas (3.8)
 
 Escondida, la barrita sigue el borde del vidrio: se hace L en las esquinas y U alrededor de la cámara, y se va doblando mientras se la arrastra (`core/Riel.kt`). Al cambiar de pantalla, todo entra escalonado de abajo hacia arriba; de costado, solo el menú lateral (`Paso.kt`).
@@ -217,7 +125,7 @@ Escondida, la barrita sigue el borde del vidrio: se hace L en las esquinas y U a
 
 Apagada de entrada; se prende en Ajustes y antes explica qué se manda. `core/WebSocket.kt` es la conexión, `core/Live.kt` el protocolo de Gemini Live y `Vivo.kt` la llamada.
 
-- Atiende al instante con frases guardadas en la misma voz, y mientras tanto abre la conexión. Lo que se dice antes de que abra no se pierde.
+- Atiende al instante con frases guardadas en la misma voz, y mientras tanto abre la conexión. Si todavía no hay ninguna guardada, saluda ella apenas abre (5.0). Lo que se dice antes de que abra no se pierde.
 - El audio va a Google solo desde que atiende hasta que corta. Esperando el llamado, en pausa, en una llamada del teléfono o bloqueado, no.
 - Las acciones son las mismas de siempre y los permisos los pregunta el teléfono, no la IA. La respuesta a un permiso la entiende el oído de adentro.
 - Con el plan gratis de Gemini, Google puede usar esos datos para mejorar sus productos. «Evitar proveedores que entrenan con mis datos» la deja afuera.
@@ -276,8 +184,11 @@ Apagada de entrada; se prende en Ajustes y antes explica qué se manda. `core/We
 |---|---|---|
 | Lucía, Abril, Clara, Renata y Olivia (Supertonic 3) | 123 MB | OpenRAIL-M |
 | Daniela, argentina (Piper) | 110 MB | datos CC BY-SA 4.0 |
-| Mexicana (Piper) | 20 MB | Apache 2.0 |
-| Española (Piper, corpus Sharvard) | 22 MB | CC BY 3.0 |
+| Dora (Kokoro) | 126 MB | Apache 2.0 |
+| Ximena, mexicana (Piper) | 20 MB | sin confirmar |
+| Carmen, española (Piper, corpus Sharvard) | 22 MB | datos CC BY 3.0 |
+
+El detalle, con lo que falta confirmar: [docs/quality/MODELS.md](docs/quality/MODELS.md).
 
 Las voces predeterminadas de ElevenLabs dejan de funcionar el 31 de diciembre de 2026 y las de su biblioteca piden plan pago. Si ElevenLabs falla, ADA sigue con la voz bajada o con la del teléfono.
 
@@ -490,12 +401,3 @@ Lo que hay que decir ya pasa adelante de las frases que se guardan para después
 - **Fotos de ejemplo** (`core/Examples.kt`): si la respuesta trae enlaces y el tema se entiende mejor viéndolo, suma hasta tres. Llegan un momento después, sin demorar la respuesta. Gasta un pedido corto a la IA y una búsqueda de imágenes. Se apaga en Ajustes.
 - **Charla nueva en cada llamado**: si la llamás desde afuera de la app, lo que pidas abre otra charla. Interrumpirla, volver a llamarla dentro de los tres segundos de cortar, contestarle a Duet o a un tema que sacó ella siguen en la misma. Si la llamás y no pedís nada, no se crea ninguna. Se apaga en Ajustes.
 
-## Lo nuevo de la 3.9
-- **Te deja terminar.** Espera a que cierres la idea antes de contestar, y si una vez se apura, la próxima espera un poco más. Si seguís hablando, no te pisa.
-- **El anillo se baja y se sube**, adentro y afuera de la app. Abajo queda chiquito sobre el micrófono y se ve la charla. Baja solo cuando ADA tiene algo para mostrarte. Tocarlo la interrumpe.
-- **Silenciarte:** el micrófono del medio, o «mutedo». Se pone rojo y no escucha hasta que lo toques. Al cortar la llamada vuelve solo.
-- **Ver tu pantalla:** decí o escribí «mirá mi pantalla» o «vení a ver esto». Saca una foto cada vez que le hablás, no es un video continuo. «No mires más» la apaga. Para que sea siempre que la llames: decíselo, o Ajustes, Ver la pantalla.
-- **Leer archivos en el Chat** sin bajarlos: PDF, md, txt, código, tablas, Word, Excel y PowerPoint. Manteniendo apretado el archivo están las opciones de antes.
-- **Los botones de más** del atajo salen en una isla aparte, ubicada según dónde esté el atajo.
-- **Música:** arriba van el logo de la app, el nombre del parlante o auricular y su batería. Al hablar con ADA la música solo baja; pausarla quedó como opción en Ajustes.
-- Los logos nuevos son de Simple Icons (CC0). Cada marca es de su dueño.
