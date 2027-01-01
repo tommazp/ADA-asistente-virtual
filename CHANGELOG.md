@@ -2,6 +2,170 @@
 
 Lo más nuevo arriba. Lo que cambia en los datos guardados está en [docs/quality/MIGRATIONS.md](docs/quality/MIGRATIONS.md). De la 1.0 a la 2.5 no quedó lista.
 
+## 12.1 · 01/01/2027
+Lo que salió del informe de errores del teléfono. No suma permisos ni bibliotecas, no cambia Supabase y no borra nada.
+- **Arreglado: el informe aconsejaba por errores ya resueltos.** Cada error y cada medición llevan la versión en la que pasaron. Lo anterior queda en una sección aparte, y los consejos, la tarjeta de Ajustes y «Revisar qué anda mal» miran solo la versión puesta.
+- **Arreglado: el micrófono tardaba unos 10 segundos en volver a pedirse** cuando Android entregaba silencio. Ahora se pide de nuevo a los 4, y se anota solo si eso no alcanzó, una vez por episodio. En una llamada lo dice, y «¿por qué no me escuchás?» también lo encuentra.
+- **Arreglado:** el informe decía «otra app» aunque no hubiera ninguna grabando. Ahora distingue los dos casos.
+- **Nuevo:** cuando tarda, anota en qué se fue el tiempo: la IA, la voz, lo que pediste o esperar que termines. También en la charla en vivo, que no dejaba ningún dato.
+- **Nuevo:** si Android la puede dormir, el informe lo dice.
+- **Cambió:** un archivo de actualización para otra versión, o decir que no al instalar, ya no cuenta como error. Si falta «Permitir de esta fuente», el cartel lo dice.
+- **Cambió:** no encontrar fotos ya no cuenta como error.
+- **Arreglado:** un dibujo de cuadraditos pedido sin filas usa el que ya está hecho con ese nombre; si no hay, la IA recibe cómo corregirlo.
+- **Probado y descartado:** armar la voz bajada con menos pasos. Es más rápida, pero se entiende bastante menos.
+
+## 12.0 · 01/01/2027
+Tus datos y el manejo del celular. No suma bibliotecas y no cambia Supabase. **Suma permisos de Android**, todos apagados hasta que la persona los acepta: contactos, registro de llamadas, SMS (leer), fotos y videos, ubicación, teléfono, escribir en el calendario, No molestar, modificar ajustes y pedir desinstalar.
+- **Arreglado: lo que se contestaba sobre el uso del celular quedaba en el chat.** La 11.0 decía que no iba a ninguna IA, pero la pregunta siguiente, el resumen, la copia en la nube y la voz de internet sí lo recibían. Desde esta versión el chat guarda un aviso sin datos. Lo ya guardado por la 11.0 sigue en el chat: no se borró nada.
+- **Nuevo: Mis datos y permisos**, en Todo a mano y en Ajustes. Cada dato tiene su permiso y su interruptor «Que la IA lo consulte», apagado.
+- **Nuevo:** contesta sin IA sobre contactos, llamadas, SMS, fotos, ubicación, señal y SIM. Con el celular bloqueado no contesta.
+- **Nuevo:** «marcale a mamá» busca el contacto y deja el número marcado. La llamada la toca la persona.
+- **Nuevo:** brillo, apagado de pantalla, rotación, No molestar con tiempo, silencio, vibrar y sonido. Dice cómo quedó después de leerlo.
+- **Nuevo:** «agendame…» muestra el evento, pregunta y lo guarda. Sin permiso, abre el calendario con todo cargado.
+- **Nuevo:** «desinstalá…» le pide la desinstalación a Android, que pregunta.
+- **Nuevo:** limpiar fotos repetidas, capturas y pesadas. Van a la papelera del teléfono, con la confirmación de Android.
+- **Nuevo:** qué apps pueden usar el micrófono, la cámara, la ubicación y otros datos.
+- **Cambió:** NVIDIA, OpenRouter y Cloudflare reciben más de la charla anterior. Con las acciones nuevas les iban a llegar 8 mensajes; ahora les llegan unos 44.
+- **Cambió:** «farmacias cerca» abre el mapa directamente, sin pasar por la IA.
+
+## 11.0 · 31/12/2026
+Tu celular, medido. No suma permisos ni bibliotecas, y no cambia Supabase. Para medir las apps hace falta el «Acceso al uso», que ya existía.
+- **Nuevo: Estado del celular tiene cinco partes.** Ahora, Uso, Espacio, Datos y Batería. Muestra tiempo por app, por día y por hora; desbloqueos; datos móviles y wifi de cada app, también con la app cerrada; tamaño y caché; y estado de la batería.
+- **Nuevo: recomendaciones con el número que las justifica.** «Optimizar paso a paso» lleva a la pantalla justa de Android. Al volver mide otra vez y cuenta qué cambió. «Ahora no» la calla por 30 días.
+- **Nuevo:** medir la velocidad del procesador y del almacenamiento, y comparar con las pruebas anteriores.
+- **Nuevo:** cada app se puede tocar para ver todos sus números, abrir sus ajustes y ponerle un límite por día. Al llegar avisa una vez. No la cierra.
+- **Nuevo:** contesta hablando o por escrito, sin usar ninguna IA: «¿cuánto usé Instagram ayer?», «¿qué gasta más datos?», «optimizá el celular».
+- **Nuevo:** «abrí los ajustes de wifi», y otras pantallas de Android.
+- **Nuevo, apagado por defecto:** que la IA pueda consultar esos números.
+- **Cambió:** lo que mostraba Estado del celular está ahora en la parte «Ahora».
+
+## 10.0 · 31/12/2026
+Interfaz y animaciones de toda la app. No suma permisos ni bibliotecas, y no cambia Supabase ni los datos guardados. Con «quitar animaciones» del teléfono, todo aparece de una.
+- **Nuevo:** lo que se toca se achica apenas y vuelve con un resorte, en toda la app y en las hojas. No frena el toque.
+- **Nuevo:** los números de los hábitos ruedan al cambiar: para arriba si suben, para abajo si bajan. La tilde se dibuja sola.
+- **Cambió: los avisos cortos aparecen adentro de la app**, arriba de la barra, y se van solos, al tocarlos o al empujarlos para abajo. Con una hoja abierta o la app fuera de pantalla los sigue mostrando Android.
+- **Nuevo:** al sacar la marca de un hábito, el aviso trae «Deshacer». Vuelve con las veces y las horas que tenía.
+- **Nuevo:** al llegar a una racha importante se abre una hoja con los días juntados. Antes era un aviso corto.
+- **Nuevo:** una medalla ganada cae, gira como una moneda y se puede dar vuelta con el dedo. Las que faltan siguen quietas.
+- **Nuevo:** las hojas entran escalonadas, las tarjetas plegables giran su flecha, y las caras del ánimo y los íconos de la barra saltan al elegirlos.
+- **Arreglado:** con una cantidad impar de hábitos, la última tarjeta no se veía.
+- **Arreglado:** con la letra grande, las pestañas de arriba se cortaban.
+- **Se cancela el modo gaming**, con su personaje. «Cuánto cuesta» salió de los hábitos porque solo servía para eso; lo que ya estaba elegido no se borra. Quedan la pausa de un hábito y el día que termina a las 3.
+
+## 9.4 · 31/12/2026
+**Las actualizaciones sirven desde cualquier versión**, a partir de la 9.4: un solo archivo, tengas la que tengas. Hasta la 9.3, la app solo acepta el archivo armado justo para la suya, y eso no se puede cambiar desde afuera.
+
+Modo gaming, fase 1 de 6: la lógica, sin pantallas del juego. No suma permisos ni bibliotecas, y no cambia Supabase.
+- **Nuevo, por dentro:** experiencia, niveles, chispas, rachas que perdonan, protectores, rutinas de hábitos y deshacer. Se acumula sin mostrarse. El interruptor llega en la fase 2.
+- **Cambió: el día de los hábitos termina a las 3 de la madrugada**, no a medianoche. Vale para los hábitos, el ánimo, sus widgets y sus avisos. Los recordatorios y el calendario siguen con el día de siempre.
+- **Nuevo:** cada hábito tiene «Cuánto cuesta»: fácil, medio o difícil. Los que ya estaban quedan en medio.
+- **Nuevo:** se puede pausar un solo hábito sin perder la racha.
+- **Arreglado:** «mañana voy a entrenar» o «hoy tengo que leer» nunca marcan el hábito.
+
+## 9.3 · 31/12/2026
+No suma permisos ni bibliotecas, y no cambia la base ni Supabase. Se instala sobre la 8.4: trae también la 9.0, la 9.1 y la 9.2.
+- **Cambió la primera pantalla:** las imágenes de atrás giran sin fin, una columna para arriba y la de al lado para abajo. Con las animaciones de Android quitadas quedan quietas.
+- **Cambió el inicio, a pedido:** la bienvenida, el recorrido y lo de la cuenta hablan en un español neutro, de tú, para cualquier país. El trato que cada uno elige para ADA sigue igual.
+- **Se fue** la explicación de qué es un canal, en el menú lateral.
+- **Cambió el perfil:** lo de abajo del rango empieza un poco más arriba, y ya no está el botón «Ajustes» del final. Sigue el de arriba, al lado de «Editar».
+- **Nuevo:** ADA entiende «recuérdame», «hazme acordar» y «muéstrame la app».
+- **Arreglado:** a veces el título «Plugins» quedaba pegado arriba, encima de la hora, y su lugar vacío.
+
+## 9.2 · 31/12/2026
+Trae juntas la 9.1 y la 9.2. No suma permisos ni bibliotecas, y no cambia la base ni Supabase. No se publicó nada.
+- **Cambió, a pedido: «Todo» ya no está.** El canal principal es «General», va primero y debajo del título «Canales». Si ya había un canal «General», sus mensajes, temas, llamadas y subcanales pasan al principal: no se borra nada. «Volvé a todo» se sigue entendiendo.
+- **Cambió la primera pantalla de la bienvenida:** sin el círculo, y con pedazos de la propia app inclinados en lugar de iconos y colores.
+- **Nuevo, al final de Ajustes:** «Cerrar sesión», «Borrar todo» y «Eliminar cuenta», siempre a la vista. Las dos últimas piden la contraseña. «Borrar todo» deja el usuario; «Eliminar cuenta» se lleva todo.
+- **Nuevo, para quien arma su copia:** `mia.properties` con `usuario=` deja escrito el usuario. La contraseña no se guarda en ningún archivo ni en el instalador.
+- **Arreglado:** en un teléfono nuevo, anotar el país hacía creer que ADA ya se usaba y salteaba la bienvenida.
+- **Nuevo: «Otros asistentes»**, en Ajustes, «Duet, Claude y otras apps». Apaga de una vez Duet, Claude, Claude Code y la compu, con sus botones, frases y atajos. A quien ya usaba ADA le queda prendido.
+- **Nuevo: país.** Las fechas, las estaciones, la manera de hablar y la voz de fábrica salen de la región del teléfono. En Argentina y Uruguay quedan los mismos textos de siempre.
+- **Nuevo:** cada inteligencia dice qué edad pide su empresa, antes de conectarla.
+- **Nuevo:** «Reglas de uso» en las voces de Supertone: lo que su licencia no deja hacer.
+- **Nuevo:** «Ayudar a que las IA entiendan mejor el español», en Ajustes, «Para escucharte siempre». Abre Common Voice, de Mozilla, en el navegador. ADA no manda ni guarda nada.
+- **Nuevo, para quien compile:** otro identificador y otro nombre con `-Pid=` y `-Pnombre=`, y aviso de versiones nuevas en GitHub. En la versión de siempre ese aviso no aparece, porque no hay un repositorio elegido.
+- **Nuevo, sin publicar:** `herramientas/publica.sh` arma una copia limpia para abrir el código.
+- **Nuevo:** [docs/entrenar-el-oido.md](docs/entrenar-el-oido.md), si conviene o no entrenar el oído con Common Voice.
+
+## 9.0 · 30/12/2026
+No suma permisos ni bibliotecas, y no cambia Supabase. Quien ya la usaba no pasa por la bienvenida ni pierde nada.
+- **Nuevo: usuario en el teléfono.** Usuario y contraseña, sin correo y sin servidor. Una frase de 12 palabras sirve si se olvida la contraseña. Se puede cerrar la sesión y tener más de un usuario, de a uno por vez.
+- **Nuevo: copia cifrada** en un archivo o una carpeta, también de una nube. Una por día como mucho, y «Guardar ahora». Se comprueba leyéndola antes de reemplazar la anterior. Las claves de las inteligencias no van.
+- **Nuevo: bienvenida** para quien la instala por primera vez: usuario, nombre, cómo tiene que ser ADA, qué sabe de la persona, y dejarla lista. Se puede saltear casi todo y retoma donde quedó.
+- **Nuevo: conocer la app**, seis pasos sobre la app de verdad. «Mostrame la app» lo repite. Lo de prueba se borra al terminar.
+- **Nuevo: cómo soy.** Cinco maneras, el trato (vos, tú o usted) y las palabras de la persona. Manda sobre lo que ADA deduce. También hablando: «sé más directa».
+- **Nuevo: Mi cuenta, Mi copia y Mis datos** en Ajustes: cambiar la contraseña, hacer otra frase, bajar todo en un archivo que se lee sin ADA, y borrar todo.
+- **Nuevo: pedir la huella o el PIN al abrir**, apagado de entrada. No frena «Che, ADA» ni las llamadas.
+- **Cambió:** ADA ya no trae un nombre puesto de fábrica. A quien la usaba sin haberlo cambiado se le deja el que tenía.
+- **Cambió:** con usuario creado, la app abre en el chat aunque falte conectar una inteligencia.
+- **Cambió:** cada recuerdo dice cómo se supo: «Me lo dijiste», «Lo anotaste vos» o «Lo saqué de una charla».
+- **Nuevo: el perfil se edita.** Foto, nombre y una descripción corta. El rango ocupa el fondo de casi toda la pantalla, y tocarlo lleva a los rangos. La foto también se ve en el botón de arriba a la derecha.
+- **Cambió Plugins:** las tres filas siguen al dedo y quedan yendo para donde se las llevó; la pausa frena de a poco; el botón de al lado hace un sorteo rápido y abre lo que salió. Al bajar, el título «Plugins» viaja al lado de la cruz sobre un fondo que se desvanece, y «Conectados» se comprime hacia la derecha. El buscador sale de la barra de escribir, como en Todo.
+- **Cambió el chat vacío:** en lugar de las filas que se movían hay cuatro tarjetas con atajos, arriba de la barra.
+- **Cambió la entrada a Plugins y al perfil:** crecen desde su botón y al salir vuelven a él.
+- **Cambió el menú lateral:** se abre con el dedo solo desde el chat.
+- **Se fueron las barritas grises** de todo lo que se desliza, en la app, la burbuja y la ventana flotante.
+- **Arreglado:** partes que quedaban duras al cambiar de pantalla. Si un cuadro se demora, la animación sigue desde donde estaba en vez de saltear.
+- **Arreglado:** al abrir ADA desde otra app, un cartel podía tapar lo que se venía a hacer. Ahora no se ofrece nada hasta la próxima vez.
+- **Nuevo, para probar:** `-Pprueba` arma un instalador que convive con la ADA de siempre, con sus propios datos.
+
+## 8.4 · 30/12/2026
+No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
+- **Cambió la pantalla Conexiones, que ahora se llama Plugins.** Junta apps, claves, servidores MCP, plugins y skills: una cinta que se mueve y se puede frenar o mezclar, categorías que quedan arriba al bajar, columnas que se pasan de costado y un buscador fijo abajo. Todo lo que se podía conectar antes sigue ahí.
+- **Nuevo: «Tus plugins».** Lo conectado, con su estado, y lo que se agregó, para apagarlo o quitarlo.
+- **Nuevo: skills de Claude.** ADA lee el formato de las skills (`SKILL.md`, sus archivos, los argumentos). Se agregan desde el catálogo, desde un repositorio público de GitHub, desde un archivo o se escriben en la app. La usa sola cuando viene al caso, cuando se la nombra hablando, con «/» y su nombre en el chat, o desde un atajo.
+- **Una skill son instrucciones, no permisos.** No puede mandar, comprar ni borrar sin preguntar, y sus programas no se ejecutan: ADA avisa cuando una los necesita.
+- **Nuevo: el menú «/»** en el chat, con las skills y los atajos.
+- **Nuevo: 18 apps más** para conectar con un toque y el registro público de MCP. Al registro se le manda lo escrito solo al tocar buscar.
+- **Nuevo: aspecto claro, oscuro o el del teléfono**, en Ajustes, Apariencia. Sin elegir nada, queda oscuro como siempre. Los widgets, la pestaña, la burbuja y el reborde de luz siguen en oscuro.
+
+## 8.3 · 30/12/2026
+Última de las cuatro etapas. No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
+- **Nuevo: entrar con la cuenta en OpenRouter.** Se toca Conectar, se acepta en el navegador del teléfono y queda andando. No se copia ninguna clave.
+- **Nuevo: GitHub con un código corto y Cloudflare con un toque**, después de registrar a ADA una vez en cada uno. Los pasos están en [docs/conexiones-preparar.md](docs/conexiones-preparar.md). Sin eso, siguen con clave, como hasta ahora.
+- **Nuevo: «Pegar y probar».** Reconoce de qué servicio es la clave, la prueba, la guarda cifrada y borra lo copiado. Si es de otro, lo dice y ofrece conectarla ahí. El portapapeles se lee solo con ese toque. Los pasos quedan a la vista sobre el navegador si ADA ya puede mostrarse encima; si no, en un aviso.
+- **Cambió la pantalla Conexiones:** Para empezar, Con un toque y Con una clave. Cada tarjeta dice qué se gana, qué va a poder hacer ADA, cuánto cuesta y qué pasa con los datos. Los estados van con palabras: «Sin cupo hasta las 21», «Hay que volver a entrar».
+- **Cambió «conectá GitHub» por voz:** abre directo el permiso. Aceptar es siempre un toque en la página.
+- **Cambió Desconectar:** además de borrar lo guardado, le avisa al servicio que el permiso no vale más. Si el servicio no lo permite, ofrece la página para retirarlo a mano.
+- **Cambió «Pegar y conectar»**, que ahora se llama «Pegar y probar».
+- Lo que ya estaba conectado sigue igual, sin volver a entrar.
+
+## 8.2 · 30/12/2026
+Tercera de las cuatro etapas. No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
+- **Nuevo: una sola puerta para los enlaces.** Si la app del enlace está instalada, se abre la app. Si no, el navegador de ADA. Lo que es para entrar a una cuenta o dar un permiso va siempre al navegador del teléfono. Vale para lo que se toca, lo que se pide hablando y la ventana flotante.
+- **Nuevo: el navegador de ADA.** Sube como una hoja, se achica arrastrándola a una pastilla que se puede correr, y tiene hasta 8 pestañas, buscar en la página, tamaño de letra, versión de escritorio, compartir y descargas que preguntan antes. El nombre del sitio está siempre a la vista.
+- **Nuevo: pedirle algo a ADA sobre la página.** El logo ofrece resumir, preguntar, traducir, guardar en un canal y leer en voz alta. Lee solo lo que se ve, una vez y cuando se lo piden. En bancos, billeteras y páginas con contraseña no ofrece nada.
+- **Nuevo: elegir por sitio** entre La app, ADA y Mi navegador, tocando el nombre del sitio. Mantener apretado un enlace ofrece las tres. La lista está en Ajustes, «Navegador y enlaces».
+- **Cambió** «Buscar en internet», en «Todo a mano»: ahora abre el navegador de ADA.
+- **Arreglado: la app se cerraba al tocar «Abrir en otra app»** en un archivo, desde el lector y desde su menú. Dos funciones con el mismo nombre se tapaban y se llamaba a la de conectar una app. Venía de antes de la 8.0. Lo cubre `Nueve1Test.enOtraApp`, que antes fallaba.
+- **Arreglado: a veces no cortaba si la persona se despedía apenas ella saludaba.** «Eso es todo» se tomaba por eco de «¿Todo bien? Decime.», y «nos vemos» por eco de «¿Qué hacemos?». Venía de antes de la 8.0. Lo mostró `LlamadaTest.comoSeCorta`, que fallaba de a ratos porque el saludo se elige al azar.
+- **No hay modo privado.** La vista web de Android comparte las cookies en toda la app y separarlas pide una biblioteca más. En su lugar está «Borrar datos de navegación».
+
+## 8.1 · 30/12/2026
+Segunda de las cuatro etapas. No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
+- **Arreglado: la app se cerraba al abrir el menú y al mandar un mensaje.** Una expresión de `Canales.kt` usaba una forma que Java acepta y Android no. Las pruebas corren en Java y por eso no lo vieron. Ahora `AndroidRegexTest` busca esa forma en todo el núcleo, y `herramientas/expresiones.py` arma las expresiones con ICU, que es lo que usa Android.
+- **Sacó la hora de cada mensaje y la fecha que flotaba al desplazarse**, a pedido. Quedan el día entre los mensajes, que abre el calendario, y la hora de cada llamada.
+- **Nuevo: los botones de abajo se esconden al leer.** Al ir hacia lo viejo en el chat se van y la barra de escribir baja a su lugar; al volver hacia lo nuevo, reaparecen. Están siempre al final de la charla, al cambiar de canal o de sección, con TalkBack y con teclado físico. Que ADA escriba no los mueve, y en una llamada no se aplica.
+- **Nuevo: la barra pasa a buscar.** Al tocar el logo, la barra de escribir se transforma en «Buscar en ADA» mientras se abre «Todo a mano», y vuelve al salir. El borrador, los adjuntos y el mensaje que se estaba por contestar quedan como estaban. Antes, el borrador se perdía al salir del chat.
+- **Nuevo: buscar en toda la app mientras se escribe**, sin IA ni internet: acciones, pantallas, ajustes, conexiones, canales, hábitos, apps instaladas y todo lo propio, diciendo de dónde sale. El collage se filtra a la vez. Al final, «Preguntarle a ADA» y «Buscar en internet».
+- **Nuevo: las últimas 5 búsquedas**, que se borran de a una o todas. Quedan solo en el teléfono.
+- **Cambió** «atrás» en «Todo a mano»: primero borra lo que se buscaba, después guarda el teclado y después sale.
+- **Sigue igual** la pantalla «Buscar», con sus filtros por fecha y por fuente.
+- «Buscar en internet» abre el navegador del teléfono. El propio llega en la 8.2.
+
+## 8.0 · 30/12/2026
+Primera de las cuatro etapas de «canales, barra, navegador y conexiones». No suma permisos ni bibliotecas, y no cambia Supabase.
+- **Nuevo: canales.** El menú muestra Todo, los canales con sus subcanales (un solo nivel), los archivados y las charlas anteriores. «Nuevo canal» pide el nombre ahí mismo. Cada canal tiene nombre, ícono, color y, si la persona quiere, para qué es. Se fija, se silencia, se archiva y se borra; borrar dice cuántos mensajes y subcanales se van.
+- **Nuevo: subcanales.** Con el + al lado del canal, desde un mensaje («Abrir subcanal desde acá») o hablando. ADA abre uno sola para un plan de varios pasos, un informe, una reunión o un tema largo que tapa a los demás: como mucho uno por hora, nunca un canal principal, y con «Deshacer», que devuelve todo a como estaba. Se cambia en Ajustes, «Subcanales que abro yo».
+- **Cambió** qué pasa al llamarla: ninguna llamada crea una charla. Desde la app sigue el canal abierto; desde afuera va a Todo. Se puede cambiar de canal sin cortar. Lo hablado queda agrupado en una línea que se pliega, «Llamada · 6 min · 13:20».
+- **Sacó** «Charla nueva cada vez que me llamás», reemplazado por lo anterior.
+- **Nuevo: a qué contesta cada respuesta.** Lo anota el código, no la IA. Se ve arriba del mensaje solo si ayuda. Al tocarlo va al original, lo ilumina un segundo y ofrece volver. Contestar deslizando usa lo mismo.
+- **Cambió** escribirle mientras contesta: antes el segundo mensaje cortaba al primero. Ahora espera y cada pedido tiene su respuesta, en orden.
+- **Nuevo: fechas.** El día entre los mensajes, la hora en cada uno, una fecha que acompaña al desplazarse y un calendario para ir a un día. No se guardan ni le llegan a la IA.
+- **Nuevo: temas adentro de un canal**, por reglas y sin gastar cupo. A la IA le llega primero lo citado entero, después el mismo tema, después el canal, y los resúmenes.
+- **Mejoró** abrir un canal largo: se lee por tramos al subir. Favoritos y la búsqueda llevan al mensaje exacto.
+- **Cambió** la copia en un archivo: lleva los canales, temas y llamadas. Las de antes se recuperan igual. En la nube, un mensaje movido se actualiza en vez de quedar en el lugar viejo.
+
 ## 7.2 · 30/12/2026
 El pedido se escribió mirando la 3.9 y proponía llamarla 3.9.1. Se hizo sobre lo último instalado, la 7.1, así que lleva el número que sigue. Vale para los dos modos: Clásica y En vivo.
 - **Arregló** que hubiera que hablarle varias veces para interrumpirla. Después de callarse por nada, ADA pedía tres veces más voz para volver a creerle a la persona, y las palabras cortas no llegaban a contar. Ahora esa exigencia sube menos, se va con el tiempo y se junta con otras pistas. En vivo, además, deja de sonar en el momento y no cuando Google avisa.

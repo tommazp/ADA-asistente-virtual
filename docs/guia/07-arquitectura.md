@@ -65,6 +65,8 @@ flowchart TD
 | `core/llm/OpenAiCompat.kt`, `Wire.kt`, `core/Claude.kt` | Hablan con cada servicio |
 | `core/llm/Cooldowns.kt`, `Quota.kt`, `Speed.kt` | Descansos, cupo y velocidad |
 | `core/llm/History.kt` | Recorta y resume la charla |
+| `core/Canales.kt`, `core/Temas.kt`, `core/Hilo.kt` | Canales, temas, a qué contesta cada mensaje y fechas |
+| `HistoryDb.kt`, `Salas.kt`, `Charla.kt` | La base, el menú de canales y la charla por tramos |
 | `core/Prompt.kt`, `core/Style.kt` | Cómo es ADA y qué largo y forma lleva cada respuesta |
 | `core/Honest.kt` | Que no afirme lo que no hizo |
 | `core/Facts.kt`, `core/Memory.kt`, `core/Bond.kt` | Recuerdos y personalidad |

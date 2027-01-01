@@ -15,6 +15,9 @@ En la variante Música, las acciones de leer y tocar otras apps no están dispon
 
 ## Todos los ajustes
 
+### Apariencia
+Claro, oscuro o el del teléfono. Sin elegir nada, oscuro. Los widgets y lo que flota sobre otras apps quedan siempre en oscuro.
+
 ### Color y letra
 Color principal y tamaño de la letra.
 
@@ -70,7 +73,7 @@ Cómo se llama la persona y qué voz usa ADA.
 | Atender solo a mi voz | Ignora otras voces. Las aprendidas se pueden borrar |
 | Filtro de llamadas del teléfono | El filtro de eco de Android, por si el propio no alcanza |
 | Cuánto te espero antes de contestar | Poco, un poco más o mucho |
-| Charla nueva cada vez que me llamás | Desde afuera de la app |
+| Subcanales que abro yo | Sola, Preguntando o Nunca. Como mucho uno por hora |
 | Sumar imágenes a las respuestas | Dos o tres fotos si ayudan. Gasta un pedido más |
 | Contar lo que hago | Confirma en voz alta también lo que se nota solo |
 | Contestarte en voz alta si me escribís | Apagado, contesta escrito |
@@ -103,7 +106,7 @@ Nunca, hasta 2 veces por día, o hasta 6. Solo entre las 10 y las 22. Si no le c
 Charlas, recuerdos, personalidad, copia en la nube y copia en un archivo. Todo se puede ver y borrar.
 
 ### Errores y actualización
-Bajar el informe de errores, actualizar con un archivo, ver las novedades y repetir el recorrido.
+Bajar el informe de errores, con lo de esta versión separado de lo anterior; prender el diagnóstico de voz; actualizar con un archivo, ver las novedades y repetir el recorrido.
 
 ## Modos y perfiles
 

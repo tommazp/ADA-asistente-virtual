@@ -16,6 +16,12 @@
 - Cambios: reescrito para una ventana que cambia de forma, sin React Native.
 - Texto de la licencia: `docs/licencias/expo-floating-bubble-overlay-MIT.txt`.
 
+### Lista de palabras de BIP-39 en español
+- https://github.com/trezor/python-mnemonic. Licencia MIT, Copyright (c) 2013-2016 Pavol Rusnak.
+- Dónde: `app/src/main/java/app/ada/movil/core/Palabras.kt`. Sin cambios en las palabras.
+- Para qué: la frase de recuperación de 12 palabras.
+- Texto de la licencia: `docs/licencias/python-mnemonic-MIT.txt`.
+
 ## Usado como biblioteca
 
 ### sherpa-onnx 1.13.8
@@ -50,8 +56,19 @@ No van en el instalador. Licencias en `docs/quality/MODELS.md`.
 - Texto de la licencia: `docs/licencias/lobe-icons-MIT.txt`.
 - Cada logo es marca de su dueño. Están solo para reconocer a qué servicio se conecta o de dónde sale la música.
 
+## Catálogo de plugins y skills
+
+- La app no trae ninguna adentro. Muestra una lista y baja la que la persona elige, desde [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), [skills](https://github.com/anthropics/skills) y [claude-plugins-official](https://github.com/anthropics/claude-plugins-official).
+- Cada una conserva su licencia. Las de Word, PDF, PowerPoint y Excel no se ofrecen porque su licencia no permite repartirlas.
+
+## Common Voice
+
+- [Common Voice](https://commonvoice.mozilla.org), de Mozilla, con licencia CC0. El oído de ADA, de NVIDIA, se entrenó en parte con esas voces.
+- ADA solo pone un enlace a su página. No incluye audios ni recibe ninguno.
+
 ## Solo ideas, sin código
 
+- [open-ui](https://github.com/21ar/open-ui) (MIT): cómo se mueven los botones, contadores, avisos y medallas. Sus grabaciones son de apps de otros: se miraron para aprender y no se copió ninguna imagen, texto ni código. Referencias 1258575997, 1540444434, 1432064677, 1933873502, 1341175694, 1380146659, 1986908826 y 1382587954.
 - jini (MIT): la tarjeta de confirmación que queda trabada después de contestar.
 - OmniBabel (MIT): separar texto firme de texto provisorio.
 

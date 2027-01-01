@@ -31,7 +31,7 @@ A cada IA se le mandan solo las herramientas que el pedido puede necesitar. Si l
 
 ## Qué recuerda
 
-- **La charla.** Se mandan los últimos mensajes y un resumen de lo anterior.
+- **La charla.** Va primero el mensaje al que se contesta, entero. Después lo del mismo tema, lo último del canal, los resúmenes y para qué es el canal. En un subcanal se suman el resumen del canal y el mensaje de donde salió. Los temas se separan con reglas, sin gastar cupo.
 - **Datos sobre la persona.** Lo duradero que cuenta: gustos, proyectos, cómo quiere que la traten. Cada dato sabe de dónde salió, reemplaza al viejo si lo contradice y se usa solo cuando viene al caso.
 - **La personalidad.** Un texto corto sobre cómo es la relación, que se ajusta cada tanto.
 - **El oído.** Las palabras que suele entender mal y cómo corregirlas.

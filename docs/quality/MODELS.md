@@ -2,7 +2,7 @@
 
 Revisado el 29/12/2026 en la página de cada autor. Una licencia del programa no alcanza a los pesos ni a los datos: van separados. `UNVERIFIED` es que no se pudo confirmar.
 
-**ADA es de uso personal y su instalador no se reparte.** Si algún día se reparte, primero hay que resolver lo marcado.
+**ADA es de uso personal y no se publica.** Si algún día se reparte, primero hay que resolver lo marcado.
 
 ## Dentro del instalador
 | Qué | Archivo | Licencia |

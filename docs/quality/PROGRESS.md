@@ -192,11 +192,11 @@ La app no cambió: sigue siendo la 5.0. Android simulado = Android 14 x86 con em
 - La candidata del Android simulado era la 5.0 más un borrado con ceros en la base, que después se sacó: Android ya lo hace (`secure_delete` = 1).
 - Había dos causas de que el instalador no fuera reproducible: la nota del commit y una lista de bibliotecas cifrada para Google Play. Se sacaron las dos.
 - La 5.0 rearmada tiene el mismo contenido que la entregada, salvo la nota del commit.
-- **Sin probar:** nada de esto se hizo en el teléfono de uso. Tampoco la pantalla de Android que confirma la instalación, el Bloqueador automático de Samsung ni un Supabase real.
+- **Sin probar:** nada de esto se hizo en el A16. Tampoco la pantalla de Android que confirma la instalación, el Bloqueador automático de Samsung ni un Supabase real.
 - Suite completa: 350 de núcleo (3 salteadas) y 165 de pantalla (8 salteadas: las de voz real y las de salto, que corren aparte), sin fallas. El oído no se volvió a medir porque el código de la app no cambió.
 
 ## 5.1 · Enlaces, fuentes, archivos y contestar deslizando
 - Pedido por la persona después del plan. Detalle en `CHANGELOG.md`.
 - Suite: 361 de núcleo (3 salteadas) y 173 de pantalla (8 salteadas), sin fallas. Datos de la 5.0 leídos por la 5.1 y al revés. Mini 2,15 MB sobre la 5.0; vuelta a la 5.0 armada con el número 51.
 - Defecto propio encontrado al probar: si Gemini mandaba el audio antes que la transcripción, después de elegir un mensaje se perdía el principio de la respuesta. Corregido.
-- **Sin probar:** el teléfono de uso, páginas reales, los íconos de las apps instaladas y Gemini real.
+- **Sin probar:** el A16, páginas reales, los íconos de las apps instaladas y Gemini real.

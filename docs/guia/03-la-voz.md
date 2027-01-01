@@ -73,6 +73,8 @@ Android muestra un punto verde cuando una app usa el micrófono. No se puede ocu
 - **Siempre atenta**: oye «Che, ADA» todo el tiempo. El punto queda visible.
 - **Sin micrófono hasta que te llame**: fuera de la llamada el micrófono está cerrado. «Che, ADA» no funciona y se la llama con un toque desde el botón de asistente, los ajustes rápidos, el widget, la pestaña o el aviso.
 
+Cuando otra app graba o hay una llamada, ADA suelta el micrófono y espera. A veces Android lo deja abierto pero entrega silencio: a los 4 segundos lo pide de nuevo. Si tampoco alcanza, lo dice, y queda en el informe si era otra app o el propio Android. Conviene mirar que el micrófono esté prendido en el panel rápido.
+
 ## Voces
 
 - **Descargadas** (de 20 a 126 MB): hablan sin internet ni cupo. Son de Supertonic, Piper y Kokoro.

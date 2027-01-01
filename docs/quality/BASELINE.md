@@ -182,7 +182,7 @@ La búsqueda en charlas mira solo 6.000 mensajes y no entiende sinónimos. «had
 | Hábitos, rutinas, recordatorios, escritorio | Anda | Núcleo y pantalla |
 | Isla, anillo, visor y widgets | Anda | Pantalla; el PDF no se probó |
 | Copia en Supabase y equipos | Anda | Servidor de mentira |
-| Android 16 en el teléfono de uso | **Sin medir** | — |
+| Android 16 en un Galaxy A16 | **Sin medir** | — |
 
 ## 8. Conservar, adaptar o reemplazar
 
@@ -205,7 +205,7 @@ La búsqueda en charlas mira solo 6.000 mensajes y no entiende sinónimos. «had
 | Repositorio | Licencia | Para qué | Recomendación |
 |---|---|---|---|
 | [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Apache 2.0 (incluye espeak-ng, GPL 3.0) | Oído y voces | Seguir; ya está |
-| [ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp) | MIT | Comparar el oído | Solo comparar. Velocidad en el teléfono de uso `UNVERIFIED` |
+| [ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp) | MIT | Comparar el oído | Solo comparar. Velocidad en el A16 `UNVERIFIED` |
 | [asg017/sqlite-vec](https://github.com/asg017/sqlite-vec) | MIT o Apache 2.0 | Buscar por significado | Prueba aislada, después de la búsqueda por palabras |
 | [detekt/detekt](https://github.com/detekt/detekt) | Apache 2.0 | Revisar el código | Sí: no entra en la app |
 

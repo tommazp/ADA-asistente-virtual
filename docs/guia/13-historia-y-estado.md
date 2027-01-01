@@ -22,26 +22,41 @@ ADA empezó como la idea de tener un asistente estilo Jarvis en el celular, insp
 | 7.0 | Planes, autonomía, buscar en todo, reuniones, comparar, lo copiado, traducir, perfiles, actividad y diagnóstico |
 | 7.1 | Ajuste visual del perfil |
 | 7.2 | La llamada y el audio: interrumpirla, dejar terminar, no cortar sola, volumen, acciones calladas y micrófono cerrado |
+| 8.0 | Canales, subcanales, a qué contesta cada respuesta y fechas |
+| 8.1 | Botones que se esconden al leer y barra que pasa a buscar en toda la app |
+| 8.2 | Navegador propio y una sola puerta para los enlaces |
+| 8.3 | Conectar con un toque, pegar y probar, y estados con palabras |
+| 8.4 | Plugins, skills de Claude, menú «/» y aspecto claro, oscuro o del teléfono |
+| 9.0 | Usuario en el teléfono, copia cifrada, bienvenida, conocer la app y cómo soy |
+| 9.1 | Preparar el código abierto, sin publicarlo |
+| 9.2 | General como canal principal, final de Ajustes y enlace a Common Voice |
+| 9.3 | Primera pantalla sin fin e inicio en español neutro |
+| 9.4 | Un solo archivo de actualización para cualquier versión, el día de los hábitos hasta las 3 y pausar un hábito |
+| 10.0 | Interfaz y animaciones: botones, números, avisos propios y medallas |
+| 11.0 | Estado del celular medido, recomendaciones y límites por app |
+| 12.0 | Contactos, llamadas, SMS, fotos, ubicación y señal con permiso, manejo del celular y eventos |
+| 12.1 | Micrófono que vuelve antes e informe que separa lo de hoy de lo ya arreglado |
 
 ## Dónde está hoy
 
 | Qué | Estado |
 |---|---|
-| Versión | 7.2, número interno 73 |
-| Código | 178 archivos de Kotlin, unas 24.000 líneas, más el programa en Go |
-| Pruebas | Más de 480 del núcleo y 250 de pantalla |
-| Android | 8.0 en adelante. Hecha para Android 16 |
-| Instalador | Unos 210 MB; cada actualización, unos 2,6 MB |
+| Versión | 12.1, número interno 99 |
+| Código | 227 archivos de Kotlin, unas 30.000 líneas, más el programa en Go |
+| Pruebas | 682 del núcleo y 454 de pantalla |
+| Android | 8.0 en adelante. Compilada con Android 16; también se usa en Android 17 |
+| Instalador | Unos 210 MB; cada actualización, unos 6,6 MB |
 | Costo de uso | Cero, con los niveles gratis de cada servicio |
 | Código publicado en este repositorio | El de la 3.9. Lo posterior no está publicado |
 
 ## Qué falta comprobar
 
-Todo lo de la 7.2 se probó en una computadora. En un teléfono falta: parlante y auriculares Bluetooth, música de fondo, pantalla apagada, llamada entrante, batería en una llamada de 30 minutos y cada forma de llamarla con el micrófono cerrado.
+Todo lo de la 7.2 a la 12.1 se probó en una computadora. En un teléfono falta: parlante y auriculares Bluetooth, música de fondo, pantalla apagada, llamada entrante, batería en una llamada de 30 minutos y cada forma de llamarla con el micrófono cerrado. De la 12.0, cada dato y cada permiso en un teléfono de verdad. De la 12.1, cómo vuelve el micrófono cuando otra app lo usa.
 
 ## Qué falta mejorar
 
 - Bajar de 0,7 segundos la interrupción con auriculares: hoy tarda 0,80.
+- Bajar la demora hasta que empieza a hablar. La voz bajada es lo más lento, y la 12.1 ya anota en qué se va el tiempo.
 - Oír mejor las palabras sueltas y muy cortas.
 - Un modo sin internet más capaz, con una IA chica adentro del teléfono.
 - Cámara en vivo, para charlar sobre lo que se ve.

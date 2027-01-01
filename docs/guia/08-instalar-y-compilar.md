@@ -4,7 +4,7 @@
 
 1. Instalar el APK. Android pide permiso para esa fuente.
 2. Abrir ADA y dar los permisos que se quieran usar. Con el micrófono alcanza para empezar.
-3. En **Ajustes › Inteligencias artificiales**, pegar al menos una clave gratis y tocar **Probar**. Con dos o tres, casi nunca se corta.
+3. En **Plugins**, tocar **Conectar** en OpenRouter y aceptar. Con eso ya contesta. Sumando una o dos claves gratis más, casi nunca se corta.
 4. Opcional: enseñarle los llamados, elegir una voz y ponerla como asistente del teléfono.
 
 Las claves se sacan en la página de cada servicio. La lista está en [LEEME.md](../../LEEME.md). Una sola cuenta por servicio: usar varias para sumar cupo va contra sus términos.
@@ -19,9 +19,11 @@ También hay copia en un archivo, cifrada con una contraseña. No lleva las clav
 
 ## Actualizar
 
-Las versiones nuevas llegan como un archivo `.adamini` de unos 2 MB, con solo lo que cambió. ADA lo une con la versión instalada, comprueba el resultado y se lo pasa a Android, que pide confirmación. Cada mini sirve para una sola versión de partida. Los datos se conservan.
+Las versiones nuevas llegan como un archivo `.adamini` de unos 7 MB, con lo que cambió. ADA lo une con la versión instalada, comprueba el resultado y se lo pasa a Android, que pide confirmación. El mismo archivo sirve desde la 9.4 en adelante, tengas la que tengas. Hasta la 9.3 hace falta el armado justo para esa versión. Los datos se conservan.
 
 Para volver atrás se arma la versión anterior con un número más alto. No hay que desinstalar: eso borra todo.
+
+Si Android no la deja instalar, ADA dice por qué: falta «Permitir de esta fuente», está prendido el Bloqueador automático de Samsung o no hay lugar.
 
 ## Compilar
 

@@ -11,7 +11,7 @@
 | Saltos de versión | Actualizar y volver atrás con datos cargados |
 | Programa de la computadora | Pruebas en Go |
 
-Son más de 480 pruebas del núcleo y 250 de pantalla. Un arreglo lleva primero una prueba que falla y muestra el problema.
+En la 12.1 son 682 pruebas del núcleo y 454 de pantalla. De esas, 15 se saltean: necesitan archivos o servicios reales, o son mediciones aparte. Un arreglo lleva primero una prueba que falla y muestra el problema.
 
 El detalle, función por función, está en [TEST_MATRIX.md](../quality/TEST_MATRIX.md).
 
@@ -30,6 +30,17 @@ El detalle, función por función, está en [TEST_MATRIX.md](../quality/TEST_MAT
 - Un «ajá» la calló por error, como mucho, 1 vez de 12.
 - La meta era menos de 0,7 s con auriculares y menos de 1 s con parlante. La segunda se cumple; la primera, todavía no.
 - Lo que más se le escapa es una sola palabra de menos de 0,3 s.
+- Repetida en la 12.1, da lo mismo: 29, 30, 31 y 32 de 36.
+
+## La voz bajada y sus pasos
+
+Con menos pasos la voz se arma antes, pero se entiende peor. Medido en la 12.1 con 40 frases, una voz y el oído de ADA:
+
+| Pasos | Palabras mal entendidas |
+|---|---|
+| 5, los que usa | 5,8 % |
+| 3 | 18,8 % |
+| 2 | 48,3 % |
 
 ## Lo que no se comprobó
 

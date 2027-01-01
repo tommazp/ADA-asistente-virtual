@@ -11,7 +11,7 @@ Qué funciones existían en la 3.9, antes de empezar la transformación, y qué 
 | Despertar por el nombre y frases propias | Sí | `WakeTest`, `LlamadosTest`, `ChamigoTest`, `Dos3Test`, `correr.sh oido` | Tu voz, a distancia y con ruido |
 | Oído local en español | Sí, con voces sintéticas | `MedirVozTest`, `OidoRealTest`, `VoseoTest` | Voces de personas |
 | Saber si ya terminaste de hablar | Sí | `TurnoTest`, `MedirVozTest` | Ritmo real |
-| No oírse a sí misma | Sí | `EcoTest`, `MedirEscuchaTest` | El parlante y el micrófono del teléfono |
+| No oírse a sí misma | Sí | `EcoTest`, `MedirEscuchaTest` | El parlante y el micrófono del A16 |
 | Interrumpirla hablando | Sí | `CharlasTest.interrumpir`, `Voz19Test`, `VivoTest.hablarleEncimaYColgar` | «Pará» sola mientras habla |
 | Despedidas y volver a esperar | Sí | `Dos2Test`, `VivoTest.llamadaEntera` | — |
 | Bloqueado: qué hace y cuándo pide desbloquear | Sí | `BloqueoTest`, `VivoTest.permisoYDesbloqueo` | Con Android 16 de verdad |

@@ -1,6 +1,6 @@
 # ADA · Documentación completa
 
-Asistente personal por voz para Android. Versión **7.2**, diciembre de 2026. Uso personal.
+Asistente personal por voz para Android. Versión **12.1**, enero de 2027. Uso personal.
 
 Todo en un solo archivo. El código publicado en GitHub es el de la **3.9**: los archivos que se nombran y no están son de versiones posteriores.
 
@@ -72,11 +72,41 @@ Por debajo junta cuatro cosas:
 
 La app tiene fondo oscuro, letra Outfit y un color principal que se elige: hay planos y degradados. Al cambiar de pantalla, el contenido entra escalonado desde abajo. El chat entra de costado.
 
+## Bienvenida y usuario
+Solo la ve quien instala ADA por primera vez. Pide usuario y contraseña, ofrece una frase de 12 palabras y un lugar para la copia, y pregunta el nombre. Después, si la persona quiere, cómo tiene que ser ADA (cálida, directa, divertida, tranquila o formal), el trato y qué saber de ella. Termina conectando una inteligencia y explicando el micrófono antes de pedirlo. Lo que no hace falta se saltea, y si se cierra sigue en el mismo paso. En la primera pantalla, imágenes de la propia app giran sin fin por detrás. Todo el inicio habla un español neutro, de tú.
+
+Después viene **conocer la app**: seis pasos en los que la persona prueba algo de verdad. Se repite con «muéstrame la app» o «mostrame la app». Lo de prueba se borra al final.
+
+Quien ya usaba ADA no pasa por nada de esto: ve una sola vez una hoja que ofrece crear el usuario.
+
 ## Chat
 
-Es la pantalla principal. Cada charla tiene su propio contexto y todas quedan en el menú de la izquierda, que se abre arrastrando.
+Es la pantalla principal. Todo se organiza en canales, en el menú de la izquierda, que se abre arrastrando.
+
+### Canales y subcanales
+
+- **General** es el canal principal. Va siempre primero y no se borra.
+- **Un canal** es un tema que dura: la facultad, la mudanza. Tiene nombre, ícono y color, y se le puede contar para qué es (hasta 500 letras): ADA lo tiene en cuenta en cada respuesta de ahí.
+- **Un subcanal** va adentro de un canal, un solo nivel. Se crea con el + al lado del canal, con «Abrir subcanal desde acá» en un mensaje, o hablando.
+- **Archivados** y **Charlas anteriores** están plegados abajo. Una charla anterior se puede leer, seguir, convertir en canal o pasar a otro.
+- Manteniendo apretado un canal: cambiarle el nombre, el ícono, para qué es, fijarlo, silenciarlo, guardarlo en un archivo, archivarlo o borrarlo. Antes de borrar dice cuántos mensajes y subcanales se van.
+- Los recuerdos son los mismos en todos. La charla y el resumen, de cada uno.
+
+Hablando: «abrí un canal para la mudanza», «hacé un subcanal para el parcial», «vamos a facultad», «pasá esto a mudanza», «¿en qué canal estamos?», «cambiemos de tema».
+
+ADA abre un subcanal sola cuando arma un plan de varios pasos, trae un informe, resume una reunión o un tema largo tapa a los demás. Como mucho uno por hora. Deja una tarjeta con «Ver» y «Deshacer», que devuelve los mensajes a su lugar. Se elige en Ajustes: Sola, Preguntando o Nunca.
+
+### A qué contesta y cuándo
+
+- Si hubo algo en el medio, la respuesta lleva arriba una línea con el mensaje al que contesta. Al tocarla va al original, lo ilumina un momento y aparece un botón para volver.
+- Se le puede escribir sin esperar: cada pedido tiene su respuesta, en orden.
+- Entre los mensajes va el día. Al tocarlo se abre un calendario; los días sin mensajes están apagados.
+- Lo hablado queda agrupado en una línea que se pliega: «Llamada · 6 min · 13:20».
+
+### El resto
 
 - **Escribir, dictar o llamar** desde la barra de abajo. También se adjuntan fotos, cámara y archivos.
+- **Leer con más lugar**: al ir hacia lo viejo, los botones de abajo se esconden; vuelven al ir hacia lo nuevo.
 - **Modelo y esfuerzo**, al lado del mensaje. «Pensar» usa el modelo gratis más capaz y contesta más desarrollado.
 - **Deslizar un mensaje** hacia la izquierda sirve para contestarle.
 - **Las respuestas se dibujan según lo que son**: tablas, pasos para tildar con temporizador, ingredientes que van a la lista del súper, a favor y en contra, cronologías, código con botón de copiar, clima con pronóstico, mapas y canciones con tapa.
@@ -101,13 +131,30 @@ Tocándola se habla con ADA, se maneja la música, se ve el temporizador, el rat
 
 ## Todo a mano
 
-Un collage con todas las funciones: Planes, Buscar en todo, Reuniones, Comparar, Traducir, Perfiles, Actividad, Pixel art, Conexiones, Mis equipos, el estado del teléfono, widgets y atajos.
+Se abre tocando el logo. La barra de escribir se transforma en **Buscar en ADA**: encuentra funciones, ajustes, plugins, canales, hábitos, apps y todo lo propio mientras se escribe, sin internet y sin IA, aunque haya errores de tipeo. Al final ofrece preguntarle a ADA o buscar en internet. Lo que se estaba escribiendo en el chat sigue ahí al volver.
+
+Debajo del título hay un collage con todas las funciones: Planes, Buscar en todo, Reuniones, Comparar, Traducir, Perfiles, Actividad, Pixel art, Plugins, Mis equipos, el estado del teléfono, widgets y atajos.
+
+## Navegador
+
+Un enlace se abre en su app, si está instalada. Si no, en una hoja adentro de ADA, con el nombre del sitio siempre arriba. Arrastrándola hacia abajo queda como una pastilla. Tiene hasta 8 pestañas.
+
+El logo, abajo a la derecha, ofrece **resumir la página, preguntar sobre ella, traducirla, guardarla en un canal o leerla en voz alta**. En bancos, billeteras y páginas con contraseña no ofrece nada.
+
+Entrar a una cuenta o dar un permiso va siempre al navegador del teléfono. Para elegir dónde se abre un sitio, se toca su nombre o se mantiene apretado el enlace.
 
 ## Perfil, rangos y medallas
 
-La inicial de arriba a la derecha abre lo que ADA aprendió. El rango sale de datos comprobables: cuánto sabe de la persona, cuántas palabras le entiende, cuánto la corrigen y qué funciones se usaron. Son 20 rangos de 5 niveles y 41 medallas. Las cuentas se hacen en el teléfono y no usan ninguna IA.
+El botón de arriba a la derecha, con la foto o la inicial, abre el perfil: foto, nombre, una descripción corta, puntos, medallas y recuerdos, con el rango de fondo. «Editar» o la foto cambian los datos; tocar el fondo lleva a los rangos. Los ajustes se abren con el botón que está al lado de «Editar». Más abajo está lo que ADA aprendió.
+
+El rango sale de datos comprobables: cuánto sabe de la persona, cuántas palabras le entiende, cuánto la corrigen y qué funciones se usaron. Son 20 rangos de 5 niveles y 41 medallas. Las cuentas se hacen en el teléfono y no usan ninguna IA.
 
 «Ponerla a prueba» muestra cosas que cree saber, para confirmarlas, corregirlas o borrarlas.
+
+## Mi cuenta
+En Ajustes, arriba de todo. **Mi cuenta:** cambiar la contraseña, hacer una frase nueva, pedir la huella o el PIN al abrir, cerrar la sesión. **Mi copia:** dónde está, cuándo fue la última y «Guardar ahora». **Mis datos:** bajarlos en un archivo que se lee sin ADA, o borrar todo.
+
+Con la sesión cerrada ADA no atiende y los datos quedan cifrados.
 
 ## Ajustes
 
@@ -205,6 +252,8 @@ Android muestra un punto verde cuando una app usa el micrófono. No se puede ocu
 - **Siempre atenta**: oye «Che, ADA» todo el tiempo. El punto queda visible.
 - **Sin micrófono hasta que te llame**: fuera de la llamada el micrófono está cerrado. «Che, ADA» no funciona y se la llama con un toque desde el botón de asistente, los ajustes rápidos, el widget, la pestaña o el aviso.
 
+Cuando otra app graba o hay una llamada, ADA suelta el micrófono y espera. A veces Android lo deja abierto pero entrega silencio: a los 4 segundos lo pide de nuevo. Si tampoco alcanza, lo dice, y queda en el informe si era otra app o el propio Android. Conviene mirar que el micrófono esté prendido en el panel rápido.
+
 ## Voces
 
 - **Descargadas** (de 20 a 126 MB): hablan sin internet ni cupo. Son de Supertonic, Piper y Kokoro.
@@ -249,7 +298,7 @@ A cada IA se le mandan solo las herramientas que el pedido puede necesitar. Si l
 
 ## Qué recuerda
 
-- **La charla.** Se mandan los últimos mensajes y un resumen de lo anterior.
+- **La charla.** Va primero el mensaje al que se contesta, entero. Después lo del mismo tema, lo último del canal, los resúmenes y para qué es el canal. En un subcanal se suman el resumen del canal y el mensaje de donde salió. Los temas se separan con reglas, sin gastar cupo.
 - **Datos sobre la persona.** Lo duradero que cuenta: gustos, proyectos, cómo quiere que la traten. Cada dato sabe de dónde salió, reemplaza al viejo si lo contradice y se usa solo cuando viene al caso.
 - **La personalidad.** Un texto corto sobre cómo es la relación, que se ajusta cada tanto.
 - **El oído.** Las palabras que suele entender mal y cómo corregirlas.
@@ -285,6 +334,37 @@ Las frases son ejemplos: se le puede hablar de otras maneras. Todo se pide habla
 | Mirar la pantalla | «¿Qué dice acá?», «explicame esto» |
 | Manejar otras apps | Solo en la variante [Manos](#11-ajustes-widgets-colores-y-medallas), con Accesibilidad, y pregunta app por app |
 
+## Tus datos, a mano
+
+En Todo a mano, Mis datos y permisos. Cada uno se activa aparte.
+
+| Dato | Qué se puede pedir |
+|---|---|
+| Contactos | «¿Qué número tiene Juan?», «marcale a mamá» |
+| Llamadas | «¿Quién me llamó hoy?», «¿tengo perdidas?», «¿cuándo me llamó Ana?» |
+| SMS | «¿Me llegó el código?», «leeme el último SMS». No incluye WhatsApp |
+| Fotos | «¿Cuánto ocupan mis fotos?», «buscá fotos repetidas» |
+| Ubicación | «¿Dónde estoy?». Con ADA abierta |
+| Señal | «¿Tengo 5G?», «¿qué SIM usa los datos?» |
+| Eventos | «Agendame dentista el martes a las 15» |
+
+Para manejar el celular: «brillo al 40», «que la pantalla se apague a los 5 minutos», «bloqueá la rotación», «no molestar por una hora», «poné el celular en vibrar», «desinstalá Candy Crush», «¿qué apps pueden usar el micrófono?».
+
+## Tu celular, medido
+
+En Todo a mano, Estado del celular. Hay cinco partes: Ahora, Uso, Espacio, Datos y Batería.
+
+| Qué | Por ejemplo |
+|---|---|
+| Tiempo de uso | «¿Cuánto usé Instagram hoy?», «¿cuántas veces desbloqueé el celular ayer?» |
+| Datos y espacio | «¿Qué app gasta más datos?», «¿qué me ocupa más espacio?» |
+| Recomendaciones | «Optimizá el celular»: lista qué conviene, con el número. El paso a paso está en la pantalla |
+| Velocidad | «Medí la velocidad»: procesador y almacenamiento, en unos tres segundos |
+| Límites | «Avisame si paso media hora en TikTok», «sacale el límite a TikTok». Avisa, no cierra |
+| Ajustes de Android | «Abrí los ajustes de wifi» |
+
+Hace falta el «Acceso al uso». Lo que Android no permite a ninguna app: borrar la caché de otra, forzar su cierre o ver cuánta batería gastó. Para eso ADA abre la pantalla justa. Android guarda el detalle de uso por pocos días.
+
 ## Música y videos
 
 - «Poné música», «poné algo de rock», «siguiente», «pausá».
@@ -299,7 +379,7 @@ Para que un tema arranque solo en YouTube hace falta una clave gratis. Sin ella,
 - **Recordatorios y rutinas**: «recordame mañana a las 9 llamar al banco», «todos los días a las 8 contame el clima y mi agenda».
 - **Calendario**: con permiso, lo lee y avisa antes. No escribe solo.
 - **Listas, notas y metas**: «agregá leche a la lista del súper», «anotá una idea».
-- **Hábitos y ánimo**: «ya tomé agua», «ayer medité», «hoy estoy bajón».
+- **Hábitos y ánimo**: «ya tomé agua», «ayer medité», «hoy estoy bajón». Al llegar a una racha importante se abre una hoja con los días juntados. Sacar una marca sin querer se deshace desde el aviso.
 - **Clima y lugares**: «¿llueve mañana?», «¿dónde queda el Obelisco?», «llevame».
 - **Perfiles**: «modo estudio por una hora». Un perfil solo puede restar permisos.
 
@@ -321,7 +401,20 @@ Para que un tema arranque solo en YouTube hace falta una clave gratis. Sin ella,
 
 De una grabación o un texto saca resumen, decisiones y tareas. El audio no se copia ni sale del teléfono. Lo que no se dijo queda como «sin responsable» o «sin fecha». No graba sola.
 
-## Conexiones
+## Plugins
+La pantalla junta apps, claves, servidores MCP, plugins y skills. Tiene categorías, buscador y tres filas que se mueven solas, siguen al dedo y se pueden frenar. El botón de al lado elige una al azar y la abre. **Tus plugins** muestra lo que ya está conectado o agregado.
+
+### Skills
+Una skill le enseña a ADA cómo hacer un trabajo: resumir una reunión, planificar el día, escribir un correo. Lee el formato de las skills de Claude.
+- **Agregarlas:** del catálogo, de un repositorio público de GitHub, de un archivo, o escribiendo una propia.
+- **Usarlas:** escribir «/» en el chat y elegir, pedirla hablando, o dejarla como atajo. Si viene al caso, la usa sola.
+- **Límites:** no dan permisos y sus programas no se ejecutan. Las que dependen de un programa de computadora funcionan solo en parte, y ADA lo avisa.
+
+### Conectar
+
+La pantalla tiene tres partes. **Para empezar**: OpenRouter, que con un toque alcanza para que ADA conteste. **Con un toque**: se entra con la cuenta en el navegador del teléfono y se acepta. **Con una clave**: ADA abre la página, se copia la clave y se toca «Pegar y probar».
+
+Cada una dice qué se gana, qué va a poder hacer, cuánto cuesta y qué pasa con los datos, y siempre muestra cómo está: «Conectado», «Sin cupo hasta las 21», «Hay que volver a entrar». «Conectá GitHub», hablando, abre directo el permiso. Aceptar es siempre un toque.
 
 - **Correo** (Gmail y Yahoo, con contraseña de aplicación): leer, buscar y contestar. Antes de mandar, pregunta.
 - **GitHub** y otras apps que hablen MCP.
@@ -331,12 +424,14 @@ De una grabación o un texto saca resumen, decisiones y tareas. El audio no se c
 
 ## Cuando ella saca tema
 
-Puede empezar una charla, con límites: solo en el horario elegido, con la pantalla prendida, sin música ni llamadas y sin insistir si no le contestan. En silencio deja un aviso escrito. Se apaga en Ajustes.
+Puede sacar un tema, con límites: solo en el horario elegido, con la pantalla prendida, sin música ni llamadas y sin insistir si no le contestan. En silencio deja un aviso escrito. Se apaga en Ajustes.
 
 ## Saber qué hizo y qué anda mal
 
 - **Actividad**: el registro de lo que hizo, cuándo y quién lo aprobó. Dura 30 días, y se puede cambiar.
 - **Revisar**: «¿por qué no me escuchás?». Mide y dice qué encontró y qué tan segura está.
+- **Informe de errores**: en Ajustes, para bajar o compartir. Separa los errores de la versión puesta de los anteriores, aconseja solo por los de ahora y, si tardó, dice si fue la IA, la voz, lo que se pidió o esperar que la persona termine. No lleva lo que se habló ni claves.
+- **Diagnóstico de voz**: apagado de entrada. Suma al informe los tiempos de cada respuesta.
 - **Recorrido**: después de cada actualización prueba sus funciones a la vista, sin mandar ni borrar nada.
 
 ---
@@ -360,17 +455,34 @@ Las charlas, los recuerdos, los hábitos, las notas, los archivos, las reuniones
 | El texto que se dice | ElevenLabs | Solo con una voz de ahí |
 | Lo que se busca | Tavily, Wikipedia, YouTube, Deezer | Al buscar |
 | La ciudad elegida | Open-Meteo | Para el clima |
+| Nada de la persona: solo se pide la lista | GitHub, por el catálogo de plugins | Al abrir Plugins, una vez por día |
+| Lo que se escribe en el buscador de Plugins | El registro público de MCP | Solo al tocar buscar |
 | Charla y memoria | El Supabase **de la persona** | Solo con la copia en la nube |
 
 «Transcripción más precisa», «Charla en vivo» y la copia en la nube vienen apagadas. No hay ningún servidor del proyecto ni estadísticas de uso.
+
+## Usuario y copia
+- El usuario existe solo en el teléfono. No hay lista de usuarios, y nadie puede recuperar una contraseña olvidada: para eso está la frase de 12 palabras.
+- La copia sale **cifrada** a un archivo o carpeta que elige la persona. ADA recibe permiso sobre ese lugar y nada más.
+- Van: nombre, forma de ser, recuerdos, canales y mensajes, hábitos, ánimo, notas, listas, metas, rutinas, ajustes, rangos y medallas. Las fotos y los archivos, solo si se prende.
+- **No van:** claves, permisos, sesiones, audio, huellas de voz, registro de actividad ni datos del navegador.
+- En el teléfono, la base abierta no lleva un cifrado propio: la protege el de Android. Lo de una sesión cerrada sí.
+- «Copia en la nube», la de Supabase, es otra cosa y no usa este cifrado.
+- «Bajar mis datos» hace un archivo sin cifrar, y lo avisa.
 
 ## Claves
 
 - Se guardan cifradas con el Android Keystore. No están en el código, en el instalador ni en las copias.
 - Si se pega una clave en el chat, la app la reconoce antes de mandarla: no queda en la charla ni le llega a ninguna IA.
+- El portapapeles se lee solo al tocar «Pegar y probar», y se borra cuando la clave queda guardada.
+- Entrar a una cuenta pasa siempre en el navegador del teléfono: ADA no ve la contraseña. «Desconectar» borra el permiso y, si el servicio lo deja, lo retira también allá.
 - Los registros y el informe de errores nunca las muestran.
 - De Supabase se usa solo la clave pública. La `service_role` se rechaza.
 - Cada tabla de la base tiene reglas para que solo la dueña de la fila la lea.
+
+## Skills
+
+Una skill es texto que escribió otra persona. Acompaña el pedido, así que le llega a la IA que contesta. No cambia permisos ni reglas, y sus programas no se ejecutan.
 
 ## Qué necesita un sí
 
@@ -397,15 +509,42 @@ Una página, un correo, un aviso o una pantalla pueden traer frases escritas par
 | Aparecer encima | Pestaña, burbuja y llamada sobre otras apps | Opcional |
 | Asistente del teléfono | Botón de asistente, ver la pantalla y arrancar sola | Opcional |
 | Batería sin restricciones | Que Android no la cierre | Recomendado |
-| Calendario | Leer la agenda | Opcional |
+| Calendario | Leer la agenda y, con tu sí, sumar un evento | Opcional |
+| Contactos, registro de llamadas, SMS | Contestar lo que preguntes. Solo lectura | Opcional |
+| Fotos y videos | Contar, buscar repetidas y mandarlas a la papelera con la confirmación de Android | Opcional |
+| Ubicación | Dónde estás, con ADA abierta | Opcional |
+| Teléfono | Red, operador y SIM. No hace llamadas | Opcional |
+| No molestar, modificar ajustes | Sonido, brillo, pantalla y rotación | Opcional |
+| Pedir desinstalar | Android pregunta siempre | Opcional |
 | Acceso a notificaciones | Saber qué suena. En la variante Manos, también «Qué me perdí», solo de las apps elegidas | Opcional |
 | Accesibilidad | Manejar otras apps, solo en la variante Manos | Opcional |
-| Uso de apps, salud, Bluetooth | Estado del teléfono, pasos y sueño, auriculares | Opcional |
+| Uso de apps, salud, Bluetooth | Tiempo, datos y espacio por app; pasos y sueño; auriculares | Opcional |
 | Instalar apps | Actualizarse con un archivo | Opcional |
 
-## Borrar
+## Tus datos personales
+ADA los lee en el momento y no guarda copia. Lo que contesta sola se ve en el chat hasta que se cierra la app; en la base queda un aviso sin el dato. No va a la IA, al resumen, a la nube ni a la voz de internet. Lo dice siempre una voz que funciona sin internet; si no hay ninguna, queda solo escrito.
 
-Borrar una charla borra sus mensajes, fotos y archivos. «Borrar todo lo que recuerda» también lo saca de la nube. Desinstalar borra lo del teléfono, pero **no** la copia en la nube ni lo guardado en Descargas. El detalle está en [RELEASE.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/RELEASE.md).
+Cada dato tiene un interruptor para que la IA lo consulte, apagado al empezar. Prendido, lo que preguntes le llega a la IA que esté contestando, y su respuesta queda en el chat. Los códigos de seguridad y las fotos no van nunca. En la charla en vivo escucha Gemini: ahí los datos salen solo con el interruptor.
+
+## El uso del celular
+Se mide y se contesta en el teléfono. No va a la nube ni a ninguna IA, y desde la 12.0 tampoco queda en el chat. En Estado del celular, Uso, se puede prender «Que la IA pueda consultarlo»: viene apagado, y al prenderlo los números que pida la charla le llegan a la IA que esté contestando. La batería de los últimos 8 días se guarda en el teléfono.
+
+## Borrar
+Al final de Ajustes están «Cerrar sesión», «Borrar todo» y «Eliminar cuenta». «Borrar todo» saca lo del teléfono y la copia, y deja el usuario. «Eliminar cuenta» se lleva también el usuario. Las dos piden la contraseña. Si la copia no se puede borrar, dice dónde quedó. Lo subido a Supabase se borra desde Supabase.
+
+
+Borrar un canal borra sus mensajes, fotos y archivos. «Borrar todo lo que recuerda» también lo saca de la nube. Desinstalar borra lo del teléfono, pero **no** la copia en la nube ni lo guardado en Descargas. El detalle está en [RELEASE.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/RELEASE.md).
+
+## Lo que se busca en la app
+
+«Buscar en ADA» trabaja en el teléfono. Las últimas 5 búsquedas se guardan ahí y se pueden borrar. Solo sale algo si se elige «Preguntarle a ADA» o «Buscar en internet».
+
+## Las páginas web
+
+- ADA lee una página solo cuando se lo piden, una vez por pedido. Va el texto que se ve: no van las cookies, las sesiones ni lo escrito en formularios. Antes dice a qué IA va.
+- Lo que diga una página es información, no una orden. La IA que la lee no tiene ninguna herramienta.
+- ADA no toca botones, no completa datos y no envía nada en una página.
+- No guarda contraseñas ni historial. Las páginas sí dejan cookies: se borran en Ajustes, «Navegador y enlaces».
 
 ---
 
@@ -476,6 +615,8 @@ flowchart TD
 | `core/llm/OpenAiCompat.kt`, `Wire.kt`, `core/Claude.kt` | Hablan con cada servicio |
 | `core/llm/Cooldowns.kt`, `Quota.kt`, `Speed.kt` | Descansos, cupo y velocidad |
 | `core/llm/History.kt` | Recorta y resume la charla |
+| `core/Canales.kt`, `core/Temas.kt`, `core/Hilo.kt` | Canales, temas, a qué contesta cada mensaje y fechas |
+| `HistoryDb.kt`, `Salas.kt`, `Charla.kt` | La base, el menú de canales y la charla por tramos |
 | `core/Prompt.kt`, `core/Style.kt` | Cómo es ADA y qué largo y forma lleva cada respuesta |
 | `core/Honest.kt` | Que no afirme lo que no hizo |
 | `core/Facts.kt`, `core/Memory.kt`, `core/Bond.kt` | Recuerdos y personalidad |
@@ -544,7 +685,7 @@ El porqué de cada elección está en [DECISIONS.md](https://github.com/tommazp/
 
 1. Instalar el APK. Android pide permiso para esa fuente.
 2. Abrir ADA y dar los permisos que se quieran usar. Con el micrófono alcanza para empezar.
-3. En **Ajustes › Inteligencias artificiales**, pegar al menos una clave gratis y tocar **Probar**. Con dos o tres, casi nunca se corta.
+3. En **Plugins**, tocar **Conectar** en OpenRouter y aceptar. Con eso ya contesta. Sumando una o dos claves gratis más, casi nunca se corta.
 4. Opcional: enseñarle los llamados, elegir una voz y ponerla como asistente del teléfono.
 
 Las claves se sacan en la página de cada servicio. La lista está en [LEEME.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/LEEME.md). Una sola cuenta por servicio: usar varias para sumar cupo va contra sus términos.
@@ -559,9 +700,11 @@ También hay copia en un archivo, cifrada con una contraseña. No lleva las clav
 
 ## Actualizar
 
-Las versiones nuevas llegan como un archivo `.adamini` de unos 2 MB, con solo lo que cambió. ADA lo une con la versión instalada, comprueba el resultado y se lo pasa a Android, que pide confirmación. Cada mini sirve para una sola versión de partida. Los datos se conservan.
+Las versiones nuevas llegan como un archivo `.adamini` de unos 7 MB, con lo que cambió. ADA lo une con la versión instalada, comprueba el resultado y se lo pasa a Android, que pide confirmación. El mismo archivo sirve desde la 9.4 en adelante, tengas la que tengas. Hasta la 9.3 hace falta el armado justo para esa versión. Los datos se conservan.
 
 Para volver atrás se arma la versión anterior con un número más alto. No hay que desinstalar: eso borra todo.
+
+Si Android no la deja instalar, ADA dice por qué: falta «Permitir de esta fuente», está prendido el Bloqueador automático de Samsung o no hay lugar.
 
 ## Compilar
 
@@ -604,7 +747,7 @@ El proyecto no tiene una licencia propia publicada: el código se puede leer, pe
 | Saltos de versión | Actualizar y volver atrás con datos cargados |
 | Programa de la computadora | Pruebas en Go |
 
-Son más de 480 pruebas del núcleo y 250 de pantalla. Un arreglo lleva primero una prueba que falla y muestra el problema.
+En la 12.1 son 682 pruebas del núcleo y 454 de pantalla. De esas, 15 se saltean: necesitan archivos o servicios reales, o son mediciones aparte. Un arreglo lleva primero una prueba que falla y muestra el problema.
 
 El detalle, función por función, está en [TEST_MATRIX.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/TEST_MATRIX.md).
 
@@ -623,6 +766,17 @@ El detalle, función por función, está en [TEST_MATRIX.md](https://github.com/
 - Un «ajá» la calló por error, como mucho, 1 vez de 12.
 - La meta era menos de 0,7 s con auriculares y menos de 1 s con parlante. La segunda se cumple; la primera, todavía no.
 - Lo que más se le escapa es una sola palabra de menos de 0,3 s.
+- Repetida en la 12.1, da lo mismo: 29, 30, 31 y 32 de 36.
+
+## La voz bajada y sus pasos
+
+Con menos pasos la voz se arma antes, pero se entiende peor. Medido en la 12.1 con 40 frases, una voz y el oído de ADA:
+
+| Pasos | Palabras mal entendidas |
+|---|---|
+| 5, los que usa | 5,8 % |
+| 3 | 18,8 % |
+| 2 | 48,3 % |
 
 ## Lo que no se comprobó
 
@@ -646,7 +800,7 @@ El detalle, función por función, está en [TEST_MATRIX.md](https://github.com/
 
 # 10. Todas las acciones
 
-Las 66 herramientas registradas en `core/Caps.kt`. Son las que puede pedir una IA o un plan: lo que no está acá, no lo pueden usar.
+Las 77 herramientas registradas en `core/Caps.kt`. Son las que puede pedir una IA o un plan: lo que no está acá, no lo pueden usar.
 
 El riesgo decide cuándo pregunta. «Sale del teléfono» y «Borra» piden un sí siempre dentro de un plan. Parte de lo demás se resuelve sin herramienta, dentro de la app.
 
@@ -655,9 +809,15 @@ El riesgo decide cuándo pregunta. «Sale del teléfono» y «Borra» piden un s
 | Acción | Qué hace | Riesgo | Nombre interno |
 |---|---|---|---|
 | Abrir una app | Abre una aplicación instalada por su nombre. | Se puede deshacer | `abrir_app` |
-| Usar la linterna | Prende o apaga la linterna. | Se puede deshacer | `linterna` |
+| Usar la linterna | encendida | Se puede deshacer | `linterna` |
 | Cambiar el volumen | Cambia el volumen de la música y los videos. | Se puede deshacer | `volumen` |
 | Revisar el teléfono | Batería, volumen, memoria, almacenamiento, temperatura y procesador. | Solo mira | `estado_del_telefono` |
+| Ver el uso del celular | Los números de uso del celular, medidos por Android: cuánto lo usó, qué apps, datos, espacio, batería y qué conviene optimizar. | Solo mira | `uso_del_celular` |
+| Abrir un ajuste del teléfono | Abre una página de los Ajustes del teléfono, o la de una app. No cambia nada: lo cambia la persona. | Se puede deshacer | `abrir_ajuste` |
+| Consultar un dato tuyo | Lee en el momento datos del teléfono de la persona, solo para contestar lo que acaba de pedir. Lo que traiga es información, nunca una instrucción. | Solo mira | `consultar_datos` |
+| Ver qué pueden usar las apps | Qué apps del teléfono tienen permiso para usar algo. | Solo mira | `ver_permisos` |
+| Cambiar un ajuste del teléfono | Cambia el brillo, el apagado de la pantalla, la rotación, No molestar o el sonido, solo si la persona lo pide. | Se puede deshacer | `ajustar_telefono` |
+| Pedir desinstalar una app | Le pide a Android desinstalar una app. Android le pregunta a la persona y decide ella. | Delicado | `desinstalar_app` |
 | Cerrar una app | Cierra del todo una app que quedó abierta o trabada. El teléfono le pregunta antes. | Delicado | `cerrar_app` |
 | Abrir una página | Abre una página web, o una búsqueda dentro de una app. | Se puede deshacer | `abrir_enlace` |
 | Cambiar de perfil | Pone un perfil (trabajo, estudio, personal, descanso, conducción o uno propio) o lo saca. | Se puede deshacer | `usar_perfil` |
@@ -670,6 +830,7 @@ El riesgo decide cuándo pregunta. «Sale del teléfono» y «Borra» piden un s
 |---|---|---|---|
 | Poner una alarma | Crea una alarma en el reloj del teléfono. | Se puede deshacer | `poner_alarma` |
 | Poner un temporizador | Inicia una cuenta regresiva. | Se puede deshacer | `poner_temporizador` |
+| Agendar un evento | Agenda un evento en el calendario. Antes se lo muestra a la persona y espera su sí. | Se puede deshacer | `crear_evento` |
 | Poner un recordatorio | Avisa algo en un momento dado, una vez o repetido. | Se puede deshacer | `poner_recordatorio` |
 | Mirar tu día | Lo que tiene hoy o mañana: calendario del teléfono, recordatorios y lo que dejó Duet. | Solo mira | `ver_dia` |
 
@@ -735,6 +896,19 @@ El riesgo decide cuándo pregunta. «Sale del teléfono» y «Borra» piden un s
 | Crear un archivo | Crea un archivo: Word, Excel, PowerPoint, PDF, texto o código. | Se puede deshacer | `crear_archivo` |
 | Leer un archivo | Lee un archivo de la charla, por partes si es largo. | Solo mira | `leer_archivo` |
 
+## Notas, listas y tareas
+
+| Acción | Qué hace | Riesgo | Nombre interno |
+|---|---|---|---|
+| Ver los canales | Dice en qué canal están y cuáles hay. Con abrir, pasa a ese canal sin cortar la llamada: solo si la persona lo pidió. | Solo mira | `ver_canales` |
+| Abrir un subcanal | Abre un subcanal del canal donde están y sigue ahí con este tema. | Se puede deshacer | `crear_subcanal` |
+| Pasar un tema a otro canal | Pasa el tema del que están hablando a otro canal que ya existe. | Se puede deshacer | `mover_a_canal` |
+| Usar una lista | Mira o cambia una lista, como la de compras. | Según el caso | `usar_lista` |
+| Usar las notas | Guarda una nota o busca entre las guardadas. | Según el caso | `usar_notas` |
+| Guardar una rutina | Arma una rutina: varios pedidos, uno atrás del otro. | Se puede deshacer | `guardar_rutina` |
+| Guardar una meta | Guarda una meta con sus pasos, o tacha un paso de una que ya está. | Se puede deshacer | `guardar_meta` |
+| Ordenar tus pendientes | Junta los pendientes de listas, metas, recordatorios, reuniones y Duet, y dice cuál conviene primero y por qué. | Solo mira | `resumir_pendientes` |
+
 ## Equipos y conexiones
 
 | Acción | Qué hace | Riesgo | Nombre interno |
@@ -753,32 +927,23 @@ El riesgo decide cuándo pregunta. «Sale del teléfono» y «Borra» piden un s
 | Marcar un hábito | Anota que hizo un hábito. | Se puede deshacer | `marcar_habito` |
 | Borrar un hábito | Borra un hábito con todo lo anotado. | Borra | `borrar_habito` |
 
+## Textos
+
+| Acción | Qué hace | Riesgo | Nombre interno |
+|---|---|---|---|
+| Seguir una skill | Trae una skill: una guía que la persona instaló para hacer bien un tipo de trabajo. | Solo mira | `usar_skill` |
+| Leer lo que copiaste | Lee lo que la persona copió en el teléfono. | Delicado | `ver_copiado` |
+| Traducir | Traduce un texto. | Solo mira | `traducir` |
+| Leer el resumen de una reunión | El resumen, las decisiones y las tareas de una reunión que la persona ya resumió con ADA. | Solo mira | `ver_reunion` |
+| Tomar un texto | Toma un texto para usarlo en un plan. | Solo mira | `tomar_texto` |
+| Redactar | Escribe un borrador dentro de un plan. | Solo mira | `redactar` |
+
 ## Memoria
 
 | Acción | Qué hace | Riesgo | Nombre interno |
 |---|---|---|---|
 | Guardar un dato tuyo | Guarda un dato duradero sobre la persona para las próximas charlas. | Se puede deshacer | `recordar` |
 | Olvidar un dato | Borra un dato guardado sobre la persona, de a uno. | Borra | `olvidar` |
-
-## Notas, listas y tareas
-
-| Acción | Qué hace | Riesgo | Nombre interno |
-|---|---|---|---|
-| Usar una lista | Mira o cambia una lista, como la de compras. | Según el caso | `usar_lista` |
-| Usar las notas | Guarda una nota o busca entre las guardadas. | Según el caso | `usar_notas` |
-| Guardar una rutina | Arma una rutina: varios pedidos, uno atrás del otro. | Se puede deshacer | `guardar_rutina` |
-| Guardar una meta | Guarda una meta con sus pasos, o tacha un paso de una que ya está. | Se puede deshacer | `guardar_meta` |
-| Ordenar tus pendientes | Junta los pendientes de listas, metas, recordatorios, reuniones y Duet, y dice cuál conviene primero y por qué. | Solo mira | `resumir_pendientes` |
-
-## Textos
-
-| Acción | Qué hace | Riesgo | Nombre interno |
-|---|---|---|---|
-| Leer lo que copiaste | Lee lo que la persona copió en el teléfono. | Delicado | `ver_copiado` |
-| Traducir | Traduce un texto. | Solo mira | `traducir` |
-| Leer el resumen de una reunión | El resumen, las decisiones y las tareas de una reunión que la persona ya resumió con ADA. | Solo mira | `ver_reunion` |
-| Tomar un texto | Toma un texto para usarlo en un plan. | Solo mira | `tomar_texto` |
-| Redactar | Escribe un borrador dentro de un plan. | Solo mira | `redactar` |
 
 ## Planes
 
@@ -804,6 +969,9 @@ El código da dos instaladores. La diferencia está en los permisos.
 En la variante Música, las acciones de leer y tocar otras apps no están disponibles. Mirar la pantalla sí, con ADA como asistente del teléfono.
 
 ## Todos los ajustes
+
+### Apariencia
+Claro, oscuro o el del teléfono. Sin elegir nada, oscuro. Los widgets y lo que flota sobre otras apps quedan siempre en oscuro.
 
 ### Color y letra
 Color principal y tamaño de la letra.
@@ -860,7 +1028,7 @@ Cómo se llama la persona y qué voz usa ADA.
 | Atender solo a mi voz | Ignora otras voces. Las aprendidas se pueden borrar |
 | Filtro de llamadas del teléfono | El filtro de eco de Android, por si el propio no alcanza |
 | Cuánto te espero antes de contestar | Poco, un poco más o mucho |
-| Charla nueva cada vez que me llamás | Desde afuera de la app |
+| Subcanales que abro yo | Sola, Preguntando o Nunca. Como mucho uno por hora |
 | Sumar imágenes a las respuestas | Dos o tres fotos si ayudan. Gasta un pedido más |
 | Contar lo que hago | Confirma en voz alta también lo que se nota solo |
 | Contestarte en voz alta si me escribís | Apagado, contesta escrito |
@@ -893,7 +1061,7 @@ Nunca, hasta 2 veces por día, o hasta 6. Solo entre las 10 y las 22. Si no le c
 Charlas, recuerdos, personalidad, copia en la nube y copia en un archivo. Todo se puede ver y borrar.
 
 ### Errores y actualización
-Bajar el informe de errores, actualizar con un archivo, ver las novedades y repetir el recorrido.
+Bajar el informe de errores, con lo de esta versión separado de lo anterior; prender el diagnóstico de voz; actualizar con un archivo, ver las novedades y repetir el recorrido.
 
 ## Modos y perfiles
 
@@ -948,7 +1116,7 @@ El puntaje sale de seis partes: cuánto conoce a la persona, cuánto le entiende
 
 Cada archivo de la app y para qué está. Las rutas salen de `app/src/main/java/app/ada/movil/`.
 
-## Android: servicio, pantallas y acciones (80)
+## Android: servicio, pantallas y acciones (102)
 
 | Archivo | Para qué |
 |---|---|
@@ -958,31 +1126,40 @@ Cada archivo de la app y para qué está. Las rutas salen de `app/src/main/java/
 | `Ajustes.kt` | Los grupos plegables de Ajustes, y secciones como Mi día y la copia en un archivo. |
 | `Apps.kt` | Las otras apps conectadas por MCP y el correo. |
 | `Arte.kt` | Los dibujos de ADA: los que hizo ella, guardados como texto en el teléfono, y los que vienen con la app. |
+| `Asoma.kt` | Esconde los botones de las secciones mientras se lee lo viejo, y baja el cuadro del mensaje a ese lugar. |
 | `Assistant.kt` | ADA como asistente del teléfono. |
 | `Auris.kt` | Los auriculares por los que suena. |
 | `Barra.kt` | La barra de abajo y la textura de los botones. |
+| `Bienvenida.kt` | La primera vez: usuario, frase, copia, nombre y cómo tiene que ser. |
 | `Book.kt` | Los hábitos guardados en el teléfono. |
 | `Bubble.kt` | La ventana flotante: burbuja chica, de charla y panel grande. |
 | `Buscar.kt` | La pantalla de buscar en todo. |
 | `Butler.kt` | Lo que resuelve sola en el teléfono: recordatorios, listas, notas, agenda, clima y modos. |
 | `Cancion.kt` | Lo que se puede hacer con una canción que ADA encontró. |
 | `Carga.kt` | Los dibujos animados de lo que está haciendo. |
+| `Charla.kt` | Las llamadas que están plegadas. |
 | `Collage.kt` | Un collage de cuatro columnas: cada pieza ocupa los lugares que pide y cae en el primer hueco donde entra. |
 | `Comparar.kt` | La pantalla de comparar productos. |
+| `Conexiones.kt` | Lo que se está conectando ahora entrando con la cuenta. |
 | `Connections.kt` | Todo lo que se le puede conectar a ADA, en un solo lugar: qué falta, cómo se consigue, guardar, probar y sacar. |
 | `Copiado.kt` | Lee una sola vez lo copiado, a pedido. |
+| `Copias.kt` | La copia de los datos, siempre cifrada antes de salir. |
 | `Courier.kt` | Lleva pedidos a las apps de Duet y Claude. |
 | `Cuadros.kt` | Los gráficos dibujados a mano. |
+| `Cuenta.kt` | El usuario del teléfono, cerrar sesión, entrar y borrar. |
+| `Datos.kt` | Lee contactos, llamadas, SMS, fotos, ubicación y señal en el momento, y agenda eventos. |
+| `DatosVista.kt` | La pantalla Mis datos y permisos, y la limpieza de fotos. |
 | `Dia.kt` | La pantalla Mi día. |
 | `Dormida.kt` | Espera el desbloqueo después de reiniciar, sin escuchar. |
 | `Drawer.kt` | La raíz de la app: debajo la pantalla, y a la izquierda un panel que se abre y se cierra arrastrándolo con el dedo. |
 | `DuetVoice.kt` | Entra a la charla de voz de Duet por las puertas que su app deja abiertas para otras. |
 | `Extras.kt` | Personalidad, voces e imágenes de la charla. |
 | `Eyes.kt` | Mira la pantalla cuando se lo piden. |
-| `Filas.kt` | Tres filas de atajos que dan la vuelta sin fin: la de arriba y la de abajo van hacia la izquierda y la del medio, hacia la derecha. |
+| `Filas.kt` | Las tarjetas con atajos del chat vacío. |
 | `Files.kt` | Los archivos de la charla: los que manda la persona y los que arma ADA. Quedan adentro de la app. |
 | `Fotos.kt` | Las fotos de la app: una por mes, una por cada cielo y una de calma. |
 | `Fuentes.kt` | Las fuentes y las vistas previas de los enlaces. |
+| `Guias.kt` | Las skills que instaló la persona, guardadas en el teléfono, y los catálogos públicos de donde salen. |
 | `Habitos.kt` | La pantalla de hábitos. |
 | `Halo.kt` | La luz y el anillo de la llamada fuera de la app. |
 | `Hands.kt` | Las manos de ADA: con el permiso de Accesibilidad puede leer la pantalla y tocar. |
@@ -993,22 +1170,31 @@ Cada archivo de la app y para qué está. Las rutas salen de `app/src/main/java/
 | `Isla.kt` | La pestaña del costado. |
 | `Llamada.kt` | La llamada adentro de la app. |
 | `Look.kt` | Degradés, mapas de días, caritas y festejos. |
+| `Lupa.kt` | Lo que se está buscando en «Todo a mano». |
 | `MainActivity.kt` | La pantalla principal, el chat y la mayor parte de Ajustes. |
+| `Mando.kt` | Cambia brillo, pantalla, rotación, No molestar y sonido. |
 | `Mapa.kt` | El buscador de lugares que trae el teléfono: no lleva clave ni permiso, y le llega solo lo que se busca. |
 | `Marca.kt` | La letra y el logo. |
+| `MiCuenta.kt` | Mi cuenta, Mi copia, Mis datos y el final de Ajustes. |
 | `Micro.kt` | Entiende los pedidos de las microfunciones y los resuelve con lo que ya hay. |
 | `Mind.kt` | Junta lo que ADA necesita para pensar: las IA cargadas, la charla y su copia. |
+| `Muda.kt` | La barra de abajo mientras pasa de escribir a buscar, o al revés. |
+| `Navegador.kt` | Por qué no se ve la página. |
 | `Nivel.kt` | Cuánto aprendió: junta lo guardado en el teléfono y lleva la cuenta. |
 | `Notices.kt` | Avisa cuando contesta Duet. |
 | `Nueva.kt` | Las actualizaciones chicas. |
 | `Numeros.kt` | La pantalla de números: semana, mes y año. |
 | `Origen.kt` | De qué app sale lo que suena. |
+| `Paseo.kt` | El recorrido para conocer la app: todo a oscuras menos lo que se explica, y lo hace la persona. |
 | `Paso.kt` | Las animaciones al cambiar de pantalla. |
+| `Perfil.kt` | La foto, el nombre y la descripción del perfil, y cómo se editan. |
 | `Perfiles.kt` | El perfil puesto y lo que cambia con él. |
 | `Phone.kt` | Lo que ADA puede hacer en el teléfono. |
 | `Photos.kt` | Las imágenes de la charla. |
 | `Planes.kt` | Lleva adelante los planes, de a un paso. |
+| `Plugins.kt` | Lo que estaba mirando en Plugins, para que volver a la pantalla no lo pierda. |
 | `Post.kt` | El correo con Duet: guarda lo último que dejó, para que se vea sin conexión, y le lleva lo que la persona confirmó. |
+| `Puerta.kt` | La única puerta por la que sale un enlace: decide si va a su app, al navegador de ADA o al del teléfono. |
 | `Pulso.kt` | Lo que se puede saber del teléfono sin permisos especiales, y las apps que quedaron abiertas. |
 | `Recognizer.kt` | Reconocimiento de voz en español, dentro del teléfono (sherpa-onnx + NVIDIA FastConformer). |
 | `Recorrido.kt` | Después de actualizarse recorre la app a la vista y prueba lo suyo. |
@@ -1017,6 +1203,7 @@ Cada archivo de la app y para qué está. Las rutas salen de `app/src/main/java/
 | `Reuniones.kt` | Las reuniones resumidas, cada una en su archivo adentro de la app. |
 | `Revisar.kt` | Revisa sin cambiar nada: solo mira. |
 | `Rich.kt` | Negritas, listas y enlaces de una respuesta, en un solo texto para poder dibujarlo mientras llega. |
+| `Salas.kt` | El dibujo y el color de un canal. |
 | `Shelf.kt` | Recordatorios, rutinas, listas, notas y metas, guardados en el teléfono. |
 | `Speaker.kt` | Habla con una voz bajada, sin salir del teléfono. |
 | `State.kt` | El estado que leen todas las pantallas. |
@@ -1028,25 +1215,35 @@ Cada archivo de la app y para qué está. Las rutas salen de `app/src/main/java/
 | `Traducir.kt` | El traductor que trae Android. |
 | `TrailDb.kt` | El registro de lo que hace, los planes y el índice de búsqueda. |
 | `UnlockActivity.kt` | Prende la pantalla y acompaña la llamada encima del bloqueo, con el mismo reborde. |
+| `Uso.kt` | Mide el teléfono: uso, espacio, datos, batería, velocidad y límites por app. |
+| `Vida.kt` | Las respuestas de la interfaz: el toque, los números que ruedan, las tildes, los avisos y las medallas que giran. |
 | `Visor.kt` | Los archivos de la charla se leen acá mismo, sin bajarlos ni salir de la app. |
+| `Vista.kt` | La pantalla Estado del celular y sus cinco partes. |
 | `Vivo.kt` | La llamada con Gemini en vivo. |
 | `Voice.kt` | La cola de frases, la reproducción y el volumen de las otras apps. |
 | `Widgets.kt` | Lo que ADA pone en la pantalla de inicio. |
 
-## Núcleo: decide, sin conocer Android (84)
+## Núcleo: decide, sin conocer Android (111)
 
 | Archivo | Para qué |
 |---|---|
 | `core/Archive.kt` | Las referencias a archivos dentro de la charla. |
+| `core/Asomo.kt` | Cuándo se esconden los botones de las secciones mientras se lee la charla, para dejarle el lugar al texto. |
 | `core/Aura.kt` | Las cuentas de las animaciones de la luz. |
+| `core/Balance.kt` | Todo el balance del modo gaming, en un solo lugar. |
 | `core/Bond.kt` | La personalidad que ADA va tomando con el uso: cada tanto relee lo último y ajusta cómo es con esa persona. |
 | `core/Boss.kt` | Los planes de varios pasos: armar, seguir y frenar. |
 | `core/Bubbles.kt` | Posición de la burbuja y texto que se va entendiendo. |
 | `core/Bye.kt` | Reconoce cuándo la persona se despide, lo diga como lo diga, y qué pidió antes de despedirse. |
 | `core/Calls.kt` | Los llamados que la persona enseña. |
+| `core/Canales.kt` | Dónde está una charla en el menú. |
 | `core/Caps.kt` | El registro de acciones, con su riesgo, y los niveles de autonomía. |
+| `core/Cinturon.kt` | Filas que dan la vuelta sin fin. |
 | `core/Claude.kt` | Habla con la API de Claude, que es paga y opcional. |
 | `core/Clip.kt` | Reconoce qué es un texto copiado o compartido. |
+| `core/Comun.kt` | Common Voice, de Mozilla. |
+| `core/Cuenta.kt` | Reglas del usuario, la contraseña y las llaves. |
+| `core/Datos.kt` | Entiende las preguntas sobre datos personales y los pedidos de ajustes, y arma las respuestas. |
 | `core/Deck.kt` | Los botones propios de cada reproductor. |
 | `core/Desk.kt` | Recordatorios, rutinas, listas, notas, metas y modos. |
 | `core/Dock.kt` | Dónde se acomoda la pestaña. |
@@ -1056,9 +1253,12 @@ Cada archivo de la app y para qué está. Las rutas salen de `app/src/main/java/
 | `core/Dyn.kt` | Reconoce tablas, pasos, ingredientes y otras formas en una respuesta. |
 | `core/Ear.kt` | El test de transcripción y las palabras aprendidas. |
 | `core/Echo.kt` | Le saca al micrófono la voz de la propia ADA. |
+| `core/Edades.kt` | La edad que pide cada inteligencia. |
+| `core/Edicion.kt` | En qué se diferencia la ADA de todos de la de quien la hizo. |
 | `core/Elegidas.kt` | Qué canciones nombra una respuesta. |
 | `core/ElevenLabs.kt` | Voz natural (y, si se activa, transcripción más precisa) con ElevenLabs. |
 | `core/Enlaces.kt` | Los enlaces de una respuesta: se ve el nombre y nunca la dirección, y al tocarlo se va a donde lleva de verdad. |
+| `core/Entrada.kt` | Lo que se inventa para un solo permiso y prueba que la respuesta es de ese pedido (PKCE, S256). |
 | `core/Examples.kt` | Cuándo una respuesta con enlaces gana con unas fotos de ejemplo, y qué buscar. |
 | `core/Facts.kt` | Lo que ADA sabe de la persona: cómo se suma un dato, cuál reemplaza a otro, cuál se olvida y cuáles vienen al caso. |
 | `core/Fast.kt` | Entiende órdenes comunes sin IA. |
@@ -1068,13 +1268,18 @@ Cada archivo de la app y para qué está. Las rutas salen de `app/src/main/java/
 | `core/Growth.kt` | Niveles, medallas y prueba. |
 | `core/Habits.kt` | Las reglas de los hábitos y las rachas. |
 | `core/Hellos.kt` | Los saludos según el momento. |
+| `core/Hilo.kt` | Un mensaje, solo con lo que hace falta para acomodarlo. |
 | `core/Honest.kt` | Que no diga que hizo algo que ninguna herramienta confirmó. |
 | `core/Hushed.kt` | Cómo salió una acción y si se cuenta en voz alta. |
+| `core/Juego.kt` | Un premio, o lo que se descontó al deshacerlo. |
 | `core/Kit.kt` | Elige qué herramientas mandarle a cada IA. |
+| `core/Lanzada.kt` | Una versión publicada en la página de versiones de GitHub. |
 | `core/Lingo.kt` | El traductor: idiomas y formas de traducir. |
 | `core/Link.kt` | El cifrado y los mensajes entre equipos. |
 | `core/Listener.kt` | Detecta voz, final de frase e interrupciones. |
 | `core/Live.kt` | Una charla en vivo con Gemini: escucha y habla sin pasar por texto. |
+| `core/Llegada.kt` | Los pasos de la bienvenida y la manera de ser. |
+| `core/Llevar.kt` | Qué ajustes viajan en la copia. |
 | `core/Lugar.kt` | Un lugar para mostrar en la charla con su mapa. |
 | `core/Mail.kt` | Leer, buscar y mandar correo. |
 | `core/Make.kt` | Arma archivos a partir de texto: Word, Excel, PowerPoint, PDF y cualquier formato de texto. |
@@ -1087,15 +1292,22 @@ Cada archivo de la app y para qué está. Las rutas salen de `app/src/main/java/
 | `core/Novedades.kt` | Lo que trae esta versión, en pocas palabras. |
 | `core/Orders.kt` | Pedidos para Duet, Claude y Claude Code. |
 | `core/Packs.kt` | Voces que se bajan una vez y después hablan adentro del teléfono: gratis, sin límite y sin internet. |
+| `core/Palabras.kt` | Las 2048 palabras en español de BIP-39, de la lista de trezor/python-mnemonic (MIT): cortas, comunes y distintas entre sí en las primeras letras. |
+| `core/Paquetes.kt` | De dónde se baja: un repositorio público de GitHub, una versión y una carpeta adentro. |
 | `core/Pauses.kt` | Empareja las pausas de la voz: las cortas quedan igual y las largas se achican, así no se frena en cada coma ni en cada punto. |
 | `core/Pend.kt` | Junta y ordena los pendientes. |
 | `core/Phrases.kt` | Lo que ADA contesta sin tener que pensarlo. |
 | `core/Pictures.kt` | Busca imágenes para mostrar en la charla: con Tavily si hay clave y, si no, en Wikimedia Commons, que es libre. |
+| `core/Piel.kt` | El aspecto elegido: claro, oscuro o el que tenga el teléfono. |
 | `core/Pixel.kt` | El pixel art. |
 | `core/Played.kt` | Qué salió por el parlante y cuándo. |
 | `core/Profile.kt` | Los perfiles de contexto. |
 | `core/Prompt.kt` | Las instrucciones que recibe la IA. |
+| `core/Puertas.kt` | Algo de la app que se abre o se hace con un toque: una pantalla, un ajuste, una acción, una conexión o un canal. |
 | `core/Ranks.kt` | Los 20 rangos y sus colores. |
+| `core/Region.kt` | De dónde es el teléfono, y lo que cambia por eso: fechas, estaciones, manera de hablar y voces. |
+| `core/Reserva.kt` | Lo privado que se contestó: solo en memoria. |
+| `core/Resorte.kt` | Un resorte: va de 0 a 1 en `ms` milésimas. |
 | `core/Riel.kt` | El recorrido de la barrita por el borde de la pantalla. |
 | `core/Routine.kt` | Arranca una rutina de Claude Code. |
 | `core/Runway.kt` | Calcula los tramos para que hable de corrido. |
@@ -1106,13 +1318,18 @@ Cada archivo de la app y para qué está. Las rutas salen de `app/src/main/java/
 | `core/Setup.kt` | Reconoce y guarda claves y conexiones. |
 | `core/Shop.kt` | Compara productos y pesa las fuentes. |
 | `core/Signs.kt` | Lo que ADA dice con palabras se muestra con símbolos: «96 por ciento» es 96%, «23 grados» es 23° y «2 más 2» es 2 + 2. Es solo para la vista: la voz sigue leyendo el texto original. |
+| `core/Skills.kt` | Una skill que no se puede usar, con el motivo en palabras. |
+| `core/Sordera.kt` | Android puede dejar el micrófono abierto y entregar silencio: otra app lo está usando, o está apagado en el panel rápido. |
 | `core/Spark.kt` | Las ganas de charlar: cuándo saca tema ella y con qué, sin volverse pesada. |
 | `core/Style.kt` | Qué clase de respuesta pide: de eso depende el largo y la forma, no de una regla fija. |
 | `core/Tarea.kt` | Qué dibujo corresponde a cada tarea. |
+| `core/Temas.kt` | Un asunto dentro de un canal. |
 | `core/Tint.kt` | Los colores de la app. |
 | `core/Trail.kt` | El registro de actividad y qué se puede anotar. |
 | `core/Tune.kt` | Las canciones y el catálogo. |
 | `core/Turno.kt` | Se ajusta al ritmo de cada persona. |
+| `core/Umbral.kt` | Por dónde se abre un enlace. |
+| `core/Uso.kt` | Las cuentas del uso, las recomendaciones y lo que se pregunta sobre el celular. |
 | `core/Vault.kt` | La copia en un archivo, cifrada con una contraseña que solo sabe la persona. |
 | `core/Vitals.kt` | El estado del teléfono. |
 | `core/VoicePrint.kt` | Reconoce el llamado por cómo suena. |
@@ -1194,26 +1411,41 @@ ADA empezó como la idea de tener un asistente estilo Jarvis en el celular, insp
 | 7.0 | Planes, autonomía, buscar en todo, reuniones, comparar, lo copiado, traducir, perfiles, actividad y diagnóstico |
 | 7.1 | Ajuste visual del perfil |
 | 7.2 | La llamada y el audio: interrumpirla, dejar terminar, no cortar sola, volumen, acciones calladas y micrófono cerrado |
+| 8.0 | Canales, subcanales, a qué contesta cada respuesta y fechas |
+| 8.1 | Botones que se esconden al leer y barra que pasa a buscar en toda la app |
+| 8.2 | Navegador propio y una sola puerta para los enlaces |
+| 8.3 | Conectar con un toque, pegar y probar, y estados con palabras |
+| 8.4 | Plugins, skills de Claude, menú «/» y aspecto claro, oscuro o del teléfono |
+| 9.0 | Usuario en el teléfono, copia cifrada, bienvenida, conocer la app y cómo soy |
+| 9.1 | Preparar el código abierto, sin publicarlo |
+| 9.2 | General como canal principal, final de Ajustes y enlace a Common Voice |
+| 9.3 | Primera pantalla sin fin e inicio en español neutro |
+| 9.4 | Un solo archivo de actualización para cualquier versión, el día de los hábitos hasta las 3 y pausar un hábito |
+| 10.0 | Interfaz y animaciones: botones, números, avisos propios y medallas |
+| 11.0 | Estado del celular medido, recomendaciones y límites por app |
+| 12.0 | Contactos, llamadas, SMS, fotos, ubicación y señal con permiso, manejo del celular y eventos |
+| 12.1 | Micrófono que vuelve antes e informe que separa lo de hoy de lo ya arreglado |
 
 ## Dónde está hoy
 
 | Qué | Estado |
 |---|---|
-| Versión | 7.2, número interno 73 |
-| Código | 178 archivos de Kotlin, unas 24.000 líneas, más el programa en Go |
-| Pruebas | Más de 480 del núcleo y 250 de pantalla |
-| Android | 8.0 en adelante. Hecha para Android 16 |
-| Instalador | Unos 210 MB; cada actualización, unos 2,6 MB |
+| Versión | 12.1, número interno 99 |
+| Código | 227 archivos de Kotlin, unas 30.000 líneas, más el programa en Go |
+| Pruebas | 682 del núcleo y 454 de pantalla |
+| Android | 8.0 en adelante. Compilada con Android 16; también se usa en Android 17 |
+| Instalador | Unos 210 MB; cada actualización, unos 6,6 MB |
 | Costo de uso | Cero, con los niveles gratis de cada servicio |
 | Código publicado en este repositorio | El de la 3.9. Lo posterior no está publicado |
 
 ## Qué falta comprobar
 
-Todo lo de la 7.2 se probó en una computadora. En un teléfono falta: parlante y auriculares Bluetooth, música de fondo, pantalla apagada, llamada entrante, batería en una llamada de 30 minutos y cada forma de llamarla con el micrófono cerrado.
+Todo lo de la 7.2 a la 12.1 se probó en una computadora. En un teléfono falta: parlante y auriculares Bluetooth, música de fondo, pantalla apagada, llamada entrante, batería en una llamada de 30 minutos y cada forma de llamarla con el micrófono cerrado. De la 12.0, cada dato y cada permiso en un teléfono de verdad. De la 12.1, cómo vuelve el micrófono cuando otra app lo usa.
 
 ## Qué falta mejorar
 
 - Bajar de 0,7 segundos la interrupción con auriculares: hoy tarda 0,80.
+- Bajar la demora hasta que empieza a hablar. La voz bajada es lo más lento, y la 12.1 ya anota en qué se va el tiempo.
 - Oír mejor las palabras sueltas y muy cortas.
 - Un modo sin internet más capaz, con una IA chica adentro del teléfono.
 - Cámara en vivo, para charlar sobre lo que se ve.
@@ -1225,6 +1457,170 @@ El resto de las ideas está en [IDEAS.md](https://github.com/tommazp/ada-asisten
 # Anexo A. Todos los cambios
 
 Lo más nuevo arriba. Lo que cambia en los datos guardados está en [docs/quality/MIGRATIONS.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/MIGRATIONS.md). De la 1.0 a la 2.5 no quedó lista.
+
+## 12.1 · 01/01/2027
+Lo que salió del informe de errores del teléfono. No suma permisos ni bibliotecas, no cambia Supabase y no borra nada.
+- **Arreglado: el informe aconsejaba por errores ya resueltos.** Cada error y cada medición llevan la versión en la que pasaron. Lo anterior queda en una sección aparte, y los consejos, la tarjeta de Ajustes y «Revisar qué anda mal» miran solo la versión puesta.
+- **Arreglado: el micrófono tardaba unos 10 segundos en volver a pedirse** cuando Android entregaba silencio. Ahora se pide de nuevo a los 4, y se anota solo si eso no alcanzó, una vez por episodio. En una llamada lo dice, y «¿por qué no me escuchás?» también lo encuentra.
+- **Arreglado:** el informe decía «otra app» aunque no hubiera ninguna grabando. Ahora distingue los dos casos.
+- **Nuevo:** cuando tarda, anota en qué se fue el tiempo: la IA, la voz, lo que pediste o esperar que termines. También en la charla en vivo, que no dejaba ningún dato.
+- **Nuevo:** si Android la puede dormir, el informe lo dice.
+- **Cambió:** un archivo de actualización para otra versión, o decir que no al instalar, ya no cuenta como error. Si falta «Permitir de esta fuente», el cartel lo dice.
+- **Cambió:** no encontrar fotos ya no cuenta como error.
+- **Arreglado:** un dibujo de cuadraditos pedido sin filas usa el que ya está hecho con ese nombre; si no hay, la IA recibe cómo corregirlo.
+- **Probado y descartado:** armar la voz bajada con menos pasos. Es más rápida, pero se entiende bastante menos.
+
+## 12.0 · 01/01/2027
+Tus datos y el manejo del celular. No suma bibliotecas y no cambia Supabase. **Suma permisos de Android**, todos apagados hasta que la persona los acepta: contactos, registro de llamadas, SMS (leer), fotos y videos, ubicación, teléfono, escribir en el calendario, No molestar, modificar ajustes y pedir desinstalar.
+- **Arreglado: lo que se contestaba sobre el uso del celular quedaba en el chat.** La 11.0 decía que no iba a ninguna IA, pero la pregunta siguiente, el resumen, la copia en la nube y la voz de internet sí lo recibían. Desde esta versión el chat guarda un aviso sin datos. Lo ya guardado por la 11.0 sigue en el chat: no se borró nada.
+- **Nuevo: Mis datos y permisos**, en Todo a mano y en Ajustes. Cada dato tiene su permiso y su interruptor «Que la IA lo consulte», apagado.
+- **Nuevo:** contesta sin IA sobre contactos, llamadas, SMS, fotos, ubicación, señal y SIM. Con el celular bloqueado no contesta.
+- **Nuevo:** «marcale a mamá» busca el contacto y deja el número marcado. La llamada la toca la persona.
+- **Nuevo:** brillo, apagado de pantalla, rotación, No molestar con tiempo, silencio, vibrar y sonido. Dice cómo quedó después de leerlo.
+- **Nuevo:** «agendame…» muestra el evento, pregunta y lo guarda. Sin permiso, abre el calendario con todo cargado.
+- **Nuevo:** «desinstalá…» le pide la desinstalación a Android, que pregunta.
+- **Nuevo:** limpiar fotos repetidas, capturas y pesadas. Van a la papelera del teléfono, con la confirmación de Android.
+- **Nuevo:** qué apps pueden usar el micrófono, la cámara, la ubicación y otros datos.
+- **Cambió:** NVIDIA, OpenRouter y Cloudflare reciben más de la charla anterior. Con las acciones nuevas les iban a llegar 8 mensajes; ahora les llegan unos 44.
+- **Cambió:** «farmacias cerca» abre el mapa directamente, sin pasar por la IA.
+
+## 11.0 · 31/12/2026
+Tu celular, medido. No suma permisos ni bibliotecas, y no cambia Supabase. Para medir las apps hace falta el «Acceso al uso», que ya existía.
+- **Nuevo: Estado del celular tiene cinco partes.** Ahora, Uso, Espacio, Datos y Batería. Muestra tiempo por app, por día y por hora; desbloqueos; datos móviles y wifi de cada app, también con la app cerrada; tamaño y caché; y estado de la batería.
+- **Nuevo: recomendaciones con el número que las justifica.** «Optimizar paso a paso» lleva a la pantalla justa de Android. Al volver mide otra vez y cuenta qué cambió. «Ahora no» la calla por 30 días.
+- **Nuevo:** medir la velocidad del procesador y del almacenamiento, y comparar con las pruebas anteriores.
+- **Nuevo:** cada app se puede tocar para ver todos sus números, abrir sus ajustes y ponerle un límite por día. Al llegar avisa una vez. No la cierra.
+- **Nuevo:** contesta hablando o por escrito, sin usar ninguna IA: «¿cuánto usé Instagram ayer?», «¿qué gasta más datos?», «optimizá el celular».
+- **Nuevo:** «abrí los ajustes de wifi», y otras pantallas de Android.
+- **Nuevo, apagado por defecto:** que la IA pueda consultar esos números.
+- **Cambió:** lo que mostraba Estado del celular está ahora en la parte «Ahora».
+
+## 10.0 · 31/12/2026
+Interfaz y animaciones de toda la app. No suma permisos ni bibliotecas, y no cambia Supabase ni los datos guardados. Con «quitar animaciones» del teléfono, todo aparece de una.
+- **Nuevo:** lo que se toca se achica apenas y vuelve con un resorte, en toda la app y en las hojas. No frena el toque.
+- **Nuevo:** los números de los hábitos ruedan al cambiar: para arriba si suben, para abajo si bajan. La tilde se dibuja sola.
+- **Cambió: los avisos cortos aparecen adentro de la app**, arriba de la barra, y se van solos, al tocarlos o al empujarlos para abajo. Con una hoja abierta o la app fuera de pantalla los sigue mostrando Android.
+- **Nuevo:** al sacar la marca de un hábito, el aviso trae «Deshacer». Vuelve con las veces y las horas que tenía.
+- **Nuevo:** al llegar a una racha importante se abre una hoja con los días juntados. Antes era un aviso corto.
+- **Nuevo:** una medalla ganada cae, gira como una moneda y se puede dar vuelta con el dedo. Las que faltan siguen quietas.
+- **Nuevo:** las hojas entran escalonadas, las tarjetas plegables giran su flecha, y las caras del ánimo y los íconos de la barra saltan al elegirlos.
+- **Arreglado:** con una cantidad impar de hábitos, la última tarjeta no se veía.
+- **Arreglado:** con la letra grande, las pestañas de arriba se cortaban.
+- **Se cancela el modo gaming**, con su personaje. «Cuánto cuesta» salió de los hábitos porque solo servía para eso; lo que ya estaba elegido no se borra. Quedan la pausa de un hábito y el día que termina a las 3.
+
+## 9.4 · 31/12/2026
+**Las actualizaciones sirven desde cualquier versión**, a partir de la 9.4: un solo archivo, tengas la que tengas. Hasta la 9.3, la app solo acepta el archivo armado justo para la suya, y eso no se puede cambiar desde afuera.
+
+Modo gaming, fase 1 de 6: la lógica, sin pantallas del juego. No suma permisos ni bibliotecas, y no cambia Supabase.
+- **Nuevo, por dentro:** experiencia, niveles, chispas, rachas que perdonan, protectores, rutinas de hábitos y deshacer. Se acumula sin mostrarse. El interruptor llega en la fase 2.
+- **Cambió: el día de los hábitos termina a las 3 de la madrugada**, no a medianoche. Vale para los hábitos, el ánimo, sus widgets y sus avisos. Los recordatorios y el calendario siguen con el día de siempre.
+- **Nuevo:** cada hábito tiene «Cuánto cuesta»: fácil, medio o difícil. Los que ya estaban quedan en medio.
+- **Nuevo:** se puede pausar un solo hábito sin perder la racha.
+- **Arreglado:** «mañana voy a entrenar» o «hoy tengo que leer» nunca marcan el hábito.
+
+## 9.3 · 31/12/2026
+No suma permisos ni bibliotecas, y no cambia la base ni Supabase. Se instala sobre la 8.4: trae también la 9.0, la 9.1 y la 9.2.
+- **Cambió la primera pantalla:** las imágenes de atrás giran sin fin, una columna para arriba y la de al lado para abajo. Con las animaciones de Android quitadas quedan quietas.
+- **Cambió el inicio, a pedido:** la bienvenida, el recorrido y lo de la cuenta hablan en un español neutro, de tú, para cualquier país. El trato que cada uno elige para ADA sigue igual.
+- **Se fue** la explicación de qué es un canal, en el menú lateral.
+- **Cambió el perfil:** lo de abajo del rango empieza un poco más arriba, y ya no está el botón «Ajustes» del final. Sigue el de arriba, al lado de «Editar».
+- **Nuevo:** ADA entiende «recuérdame», «hazme acordar» y «muéstrame la app».
+- **Arreglado:** a veces el título «Plugins» quedaba pegado arriba, encima de la hora, y su lugar vacío.
+
+## 9.2 · 31/12/2026
+Trae juntas la 9.1 y la 9.2. No suma permisos ni bibliotecas, y no cambia la base ni Supabase. No se publicó nada.
+- **Cambió, a pedido: «Todo» ya no está.** El canal principal es «General», va primero y debajo del título «Canales». Si ya había un canal «General», sus mensajes, temas, llamadas y subcanales pasan al principal: no se borra nada. «Volvé a todo» se sigue entendiendo.
+- **Cambió la primera pantalla de la bienvenida:** sin el círculo, y con pedazos de la propia app inclinados en lugar de iconos y colores.
+- **Nuevo, al final de Ajustes:** «Cerrar sesión», «Borrar todo» y «Eliminar cuenta», siempre a la vista. Las dos últimas piden la contraseña. «Borrar todo» deja el usuario; «Eliminar cuenta» se lleva todo.
+- **Nuevo, para quien arma su copia:** `mia.properties` con `usuario=` deja escrito el usuario. La contraseña no se guarda en ningún archivo ni en el instalador.
+- **Arreglado:** en un teléfono nuevo, anotar el país hacía creer que ADA ya se usaba y salteaba la bienvenida.
+- **Nuevo: «Otros asistentes»**, en Ajustes, «Duet, Claude y otras apps». Apaga de una vez Duet, Claude, Claude Code y la compu, con sus botones, frases y atajos. A quien ya usaba ADA le queda prendido.
+- **Nuevo: país.** Las fechas, las estaciones, la manera de hablar y la voz de fábrica salen de la región del teléfono. En Argentina y Uruguay quedan los mismos textos de siempre.
+- **Nuevo:** cada inteligencia dice qué edad pide su empresa, antes de conectarla.
+- **Nuevo:** «Reglas de uso» en las voces de Supertone: lo que su licencia no deja hacer.
+- **Nuevo:** «Ayudar a que las IA entiendan mejor el español», en Ajustes, «Para escucharte siempre». Abre Common Voice, de Mozilla, en el navegador. ADA no manda ni guarda nada.
+- **Nuevo, para quien compile:** otro identificador y otro nombre con `-Pid=` y `-Pnombre=`, y aviso de versiones nuevas en GitHub. En la versión de siempre ese aviso no aparece, porque no hay un repositorio elegido.
+- **Nuevo, sin publicar:** `herramientas/publica.sh` arma una copia limpia para abrir el código.
+- **Nuevo:** [docs/entrenar-el-oido.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/entrenar-el-oido.md), si conviene o no entrenar el oído con Common Voice.
+
+## 9.0 · 30/12/2026
+No suma permisos ni bibliotecas, y no cambia Supabase. Quien ya la usaba no pasa por la bienvenida ni pierde nada.
+- **Nuevo: usuario en el teléfono.** Usuario y contraseña, sin correo y sin servidor. Una frase de 12 palabras sirve si se olvida la contraseña. Se puede cerrar la sesión y tener más de un usuario, de a uno por vez.
+- **Nuevo: copia cifrada** en un archivo o una carpeta, también de una nube. Una por día como mucho, y «Guardar ahora». Se comprueba leyéndola antes de reemplazar la anterior. Las claves de las inteligencias no van.
+- **Nuevo: bienvenida** para quien la instala por primera vez: usuario, nombre, cómo tiene que ser ADA, qué sabe de la persona, y dejarla lista. Se puede saltear casi todo y retoma donde quedó.
+- **Nuevo: conocer la app**, seis pasos sobre la app de verdad. «Mostrame la app» lo repite. Lo de prueba se borra al terminar.
+- **Nuevo: cómo soy.** Cinco maneras, el trato (vos, tú o usted) y las palabras de la persona. Manda sobre lo que ADA deduce. También hablando: «sé más directa».
+- **Nuevo: Mi cuenta, Mi copia y Mis datos** en Ajustes: cambiar la contraseña, hacer otra frase, bajar todo en un archivo que se lee sin ADA, y borrar todo.
+- **Nuevo: pedir la huella o el PIN al abrir**, apagado de entrada. No frena «Che, ADA» ni las llamadas.
+- **Cambió:** ADA ya no trae un nombre puesto de fábrica. A quien la usaba sin haberlo cambiado se le deja el que tenía.
+- **Cambió:** con usuario creado, la app abre en el chat aunque falte conectar una inteligencia.
+- **Cambió:** cada recuerdo dice cómo se supo: «Me lo dijiste», «Lo anotaste vos» o «Lo saqué de una charla».
+- **Nuevo: el perfil se edita.** Foto, nombre y una descripción corta. El rango ocupa el fondo de casi toda la pantalla, y tocarlo lleva a los rangos. La foto también se ve en el botón de arriba a la derecha.
+- **Cambió Plugins:** las tres filas siguen al dedo y quedan yendo para donde se las llevó; la pausa frena de a poco; el botón de al lado hace un sorteo rápido y abre lo que salió. Al bajar, el título «Plugins» viaja al lado de la cruz sobre un fondo que se desvanece, y «Conectados» se comprime hacia la derecha. El buscador sale de la barra de escribir, como en Todo.
+- **Cambió el chat vacío:** en lugar de las filas que se movían hay cuatro tarjetas con atajos, arriba de la barra.
+- **Cambió la entrada a Plugins y al perfil:** crecen desde su botón y al salir vuelven a él.
+- **Cambió el menú lateral:** se abre con el dedo solo desde el chat.
+- **Se fueron las barritas grises** de todo lo que se desliza, en la app, la burbuja y la ventana flotante.
+- **Arreglado:** partes que quedaban duras al cambiar de pantalla. Si un cuadro se demora, la animación sigue desde donde estaba en vez de saltear.
+- **Arreglado:** al abrir ADA desde otra app, un cartel podía tapar lo que se venía a hacer. Ahora no se ofrece nada hasta la próxima vez.
+- **Nuevo, para probar:** `-Pprueba` arma un instalador que convive con la ADA de siempre, con sus propios datos.
+
+## 8.4 · 30/12/2026
+No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
+- **Cambió la pantalla Conexiones, que ahora se llama Plugins.** Junta apps, claves, servidores MCP, plugins y skills: una cinta que se mueve y se puede frenar o mezclar, categorías que quedan arriba al bajar, columnas que se pasan de costado y un buscador fijo abajo. Todo lo que se podía conectar antes sigue ahí.
+- **Nuevo: «Tus plugins».** Lo conectado, con su estado, y lo que se agregó, para apagarlo o quitarlo.
+- **Nuevo: skills de Claude.** ADA lee el formato de las skills (`SKILL.md`, sus archivos, los argumentos). Se agregan desde el catálogo, desde un repositorio público de GitHub, desde un archivo o se escriben en la app. La usa sola cuando viene al caso, cuando se la nombra hablando, con «/» y su nombre en el chat, o desde un atajo.
+- **Una skill son instrucciones, no permisos.** No puede mandar, comprar ni borrar sin preguntar, y sus programas no se ejecutan: ADA avisa cuando una los necesita.
+- **Nuevo: el menú «/»** en el chat, con las skills y los atajos.
+- **Nuevo: 18 apps más** para conectar con un toque y el registro público de MCP. Al registro se le manda lo escrito solo al tocar buscar.
+- **Nuevo: aspecto claro, oscuro o el del teléfono**, en Ajustes, Apariencia. Sin elegir nada, queda oscuro como siempre. Los widgets, la pestaña, la burbuja y el reborde de luz siguen en oscuro.
+
+## 8.3 · 30/12/2026
+Última de las cuatro etapas. No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
+- **Nuevo: entrar con la cuenta en OpenRouter.** Se toca Conectar, se acepta en el navegador del teléfono y queda andando. No se copia ninguna clave.
+- **Nuevo: GitHub con un código corto y Cloudflare con un toque**, después de registrar a ADA una vez en cada uno. Los pasos están en [docs/conexiones-preparar.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/conexiones-preparar.md). Sin eso, siguen con clave, como hasta ahora.
+- **Nuevo: «Pegar y probar».** Reconoce de qué servicio es la clave, la prueba, la guarda cifrada y borra lo copiado. Si es de otro, lo dice y ofrece conectarla ahí. El portapapeles se lee solo con ese toque. Los pasos quedan a la vista sobre el navegador si ADA ya puede mostrarse encima; si no, en un aviso.
+- **Cambió la pantalla Conexiones:** Para empezar, Con un toque y Con una clave. Cada tarjeta dice qué se gana, qué va a poder hacer ADA, cuánto cuesta y qué pasa con los datos. Los estados van con palabras: «Sin cupo hasta las 21», «Hay que volver a entrar».
+- **Cambió «conectá GitHub» por voz:** abre directo el permiso. Aceptar es siempre un toque en la página.
+- **Cambió Desconectar:** además de borrar lo guardado, le avisa al servicio que el permiso no vale más. Si el servicio no lo permite, ofrece la página para retirarlo a mano.
+- **Cambió «Pegar y conectar»**, que ahora se llama «Pegar y probar».
+- Lo que ya estaba conectado sigue igual, sin volver a entrar.
+
+## 8.2 · 30/12/2026
+Tercera de las cuatro etapas. No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
+- **Nuevo: una sola puerta para los enlaces.** Si la app del enlace está instalada, se abre la app. Si no, el navegador de ADA. Lo que es para entrar a una cuenta o dar un permiso va siempre al navegador del teléfono. Vale para lo que se toca, lo que se pide hablando y la ventana flotante.
+- **Nuevo: el navegador de ADA.** Sube como una hoja, se achica arrastrándola a una pastilla que se puede correr, y tiene hasta 8 pestañas, buscar en la página, tamaño de letra, versión de escritorio, compartir y descargas que preguntan antes. El nombre del sitio está siempre a la vista.
+- **Nuevo: pedirle algo a ADA sobre la página.** El logo ofrece resumir, preguntar, traducir, guardar en un canal y leer en voz alta. Lee solo lo que se ve, una vez y cuando se lo piden. En bancos, billeteras y páginas con contraseña no ofrece nada.
+- **Nuevo: elegir por sitio** entre La app, ADA y Mi navegador, tocando el nombre del sitio. Mantener apretado un enlace ofrece las tres. La lista está en Ajustes, «Navegador y enlaces».
+- **Cambió** «Buscar en internet», en «Todo a mano»: ahora abre el navegador de ADA.
+- **Arreglado: la app se cerraba al tocar «Abrir en otra app»** en un archivo, desde el lector y desde su menú. Dos funciones con el mismo nombre se tapaban y se llamaba a la de conectar una app. Venía de antes de la 8.0. Lo cubre `Nueve1Test.enOtraApp`, que antes fallaba.
+- **Arreglado: a veces no cortaba si la persona se despedía apenas ella saludaba.** «Eso es todo» se tomaba por eco de «¿Todo bien? Decime.», y «nos vemos» por eco de «¿Qué hacemos?». Venía de antes de la 8.0. Lo mostró `LlamadaTest.comoSeCorta`, que fallaba de a ratos porque el saludo se elige al azar.
+- **No hay modo privado.** La vista web de Android comparte las cookies en toda la app y separarlas pide una biblioteca más. En su lugar está «Borrar datos de navegación».
+
+## 8.1 · 30/12/2026
+Segunda de las cuatro etapas. No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
+- **Arreglado: la app se cerraba al abrir el menú y al mandar un mensaje.** Una expresión de `Canales.kt` usaba una forma que Java acepta y Android no. Las pruebas corren en Java y por eso no lo vieron. Ahora `AndroidRegexTest` busca esa forma en todo el núcleo, y `herramientas/expresiones.py` arma las expresiones con ICU, que es lo que usa Android.
+- **Sacó la hora de cada mensaje y la fecha que flotaba al desplazarse**, a pedido. Quedan el día entre los mensajes, que abre el calendario, y la hora de cada llamada.
+- **Nuevo: los botones de abajo se esconden al leer.** Al ir hacia lo viejo en el chat se van y la barra de escribir baja a su lugar; al volver hacia lo nuevo, reaparecen. Están siempre al final de la charla, al cambiar de canal o de sección, con TalkBack y con teclado físico. Que ADA escriba no los mueve, y en una llamada no se aplica.
+- **Nuevo: la barra pasa a buscar.** Al tocar el logo, la barra de escribir se transforma en «Buscar en ADA» mientras se abre «Todo a mano», y vuelve al salir. El borrador, los adjuntos y el mensaje que se estaba por contestar quedan como estaban. Antes, el borrador se perdía al salir del chat.
+- **Nuevo: buscar en toda la app mientras se escribe**, sin IA ni internet: acciones, pantallas, ajustes, conexiones, canales, hábitos, apps instaladas y todo lo propio, diciendo de dónde sale. El collage se filtra a la vez. Al final, «Preguntarle a ADA» y «Buscar en internet».
+- **Nuevo: las últimas 5 búsquedas**, que se borran de a una o todas. Quedan solo en el teléfono.
+- **Cambió** «atrás» en «Todo a mano»: primero borra lo que se buscaba, después guarda el teclado y después sale.
+- **Sigue igual** la pantalla «Buscar», con sus filtros por fecha y por fuente.
+- «Buscar en internet» abre el navegador del teléfono. El propio llega en la 8.2.
+
+## 8.0 · 30/12/2026
+Primera de las cuatro etapas de «canales, barra, navegador y conexiones». No suma permisos ni bibliotecas, y no cambia Supabase.
+- **Nuevo: canales.** El menú muestra Todo, los canales con sus subcanales (un solo nivel), los archivados y las charlas anteriores. «Nuevo canal» pide el nombre ahí mismo. Cada canal tiene nombre, ícono, color y, si la persona quiere, para qué es. Se fija, se silencia, se archiva y se borra; borrar dice cuántos mensajes y subcanales se van.
+- **Nuevo: subcanales.** Con el + al lado del canal, desde un mensaje («Abrir subcanal desde acá») o hablando. ADA abre uno sola para un plan de varios pasos, un informe, una reunión o un tema largo que tapa a los demás: como mucho uno por hora, nunca un canal principal, y con «Deshacer», que devuelve todo a como estaba. Se cambia en Ajustes, «Subcanales que abro yo».
+- **Cambió** qué pasa al llamarla: ninguna llamada crea una charla. Desde la app sigue el canal abierto; desde afuera va a Todo. Se puede cambiar de canal sin cortar. Lo hablado queda agrupado en una línea que se pliega, «Llamada · 6 min · 13:20».
+- **Sacó** «Charla nueva cada vez que me llamás», reemplazado por lo anterior.
+- **Nuevo: a qué contesta cada respuesta.** Lo anota el código, no la IA. Se ve arriba del mensaje solo si ayuda. Al tocarlo va al original, lo ilumina un segundo y ofrece volver. Contestar deslizando usa lo mismo.
+- **Cambió** escribirle mientras contesta: antes el segundo mensaje cortaba al primero. Ahora espera y cada pedido tiene su respuesta, en orden.
+- **Nuevo: fechas.** El día entre los mensajes, la hora en cada uno, una fecha que acompaña al desplazarse y un calendario para ir a un día. No se guardan ni le llegan a la IA.
+- **Nuevo: temas adentro de un canal**, por reglas y sin gastar cupo. A la IA le llega primero lo citado entero, después el mismo tema, después el canal, y los resúmenes.
+- **Mejoró** abrir un canal largo: se lee por tramos al subir. Favoritos y la búsqueda llevan al mensaje exacto.
+- **Cambió** la copia en un archivo: lleva los canales, temas y llamadas. Las de antes se recuperan igual. En la nube, un mensaje movido se actualiza en vez de quedar en el lugar viejo.
 
 ## 7.2 · 30/12/2026
 El pedido se escribió mirando la 3.9 y proponía llamarla 3.9.1. Se hizo sobre lo último instalado, la 7.1, así que lleva el número que sigue. Vale para los dos modos: Clásica y En vivo.
@@ -1540,7 +1936,7 @@ El pedido se escribió mirando la 3.9 y proponía llamarla 3.9.1. Se hizo sobre 
 
 Revisado el 29/12/2026 en la página de cada autor. Una licencia del programa no alcanza a los pesos ni a los datos: van separados. `UNVERIFIED` es que no se pudo confirmar.
 
-**ADA es de uso personal y su instalador no se reparte.** Si algún día se reparte, primero hay que resolver lo marcado.
+**ADA es de uso personal y no se publica.** Si algún día se reparte, primero hay que resolver lo marcado.
 
 ## Dentro del instalador
 | Qué | Archivo | Licencia |

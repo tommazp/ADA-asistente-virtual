@@ -292,3 +292,227 @@ Medido y descartado:
 
 ### ADR-058 · Sin micrófono es no crearlo
 - Con «Sin micrófono hasta que te llame» no existe ningún `AudioRecord` fuera de la llamada. Se separó de «silenciada», que es algo que la persona pide adentro de una charla. ADA tampoco lo abre sola: si saca un tema, lo dice y descansa.
+
+### ADR-059 · Los canales van en tablas al lado
+- Subir el número de la base impediría volver a la 7.2. Las tablas nuevas se crean si faltan y una versión anterior las ignora.
+
+### ADR-060 · A qué contesta lo pone el código
+- La IA no elige la marca: cada respuesta guarda el id del pedido que la originó. Se muestra solo si había algo en el medio, si pasó más de dos minutos o si retoma un tema.
+
+### ADR-061 · El tema se decide con reglas
+- Usar una IA para clasificar gastaría cupo en cada mensaje. Ante la duda, sigue el tema de ahora.
+
+### ADR-062 · Un informe abre un subcanal vacío
+- Un plan o una reunión no se llevan lo que se está hablando: abren un subcanal donde va cayendo lo que traen, y en el canal queda una línea. Los mensajes se mueven solo cuando un tema largo ya quedó atrás o lo pide la persona.
+
+### ADR-063 · La charla se dibuja por tramos
+- Se redibujan los últimos 14 a 28 mensajes con cada cambio y los demás quedan quietos. Lo anterior se lee de a 30 y nunca hay más de 150 armados. Abrir uno de 5.000 mensajes pasó de unos 275 ms a unos 100 en la prueba de esta computadora.
+
+### ADR-064 · Esconder los botones es mover el muelle, no reacomodar la pantalla
+- `core/Asomo` decide (24 dp hacia lo viejo, 12 dp hacia lo nuevo, la cuenta empieza de nuevo al cambiar de sentido) y `Asoma` mueve. Todo sale de un solo número, así que no puede quedar a medias. La charla no cambia de tamaño.
+
+### ADR-065 · La barra que se transforma es un dibujo de las dos
+- La página del chat y la de «Todo a mano» se arman de nuevo cada vez, así que la barra no puede ser la misma vista. `Muda` dibuja la que se va y la que llega como una sola, con la misma animación que `Iris`, y las verdaderas quedan escondidas hasta el final. Si algo la corta, `Turn.finish` deja visible la verdadera.
+
+### ADR-066 · Buscar es una sola lista de puertas
+- Cada cosa que se abre o se hace es una `Door` con nombre, lugar y otras formas de decirla; `Doors` las ordena, tolera errores de tipeo y no sabe nada de Android. Un ajuste nuevo se suma a `TUNES` o `INSIDE`; una prueba revisa que lo que se ofrece exista.
+- Una búsqueda no se guarda en la charla. Al preguntarle a ADA, la pregunta no se cuelga del mensaje que se estaba por contestar.
+
+### ADR-067 · Una puerta para todos los enlaces
+- `core/Umbral` decide sin Android y `Puerta` abre. Orden: ¿se puede abrir?, ¿es para entrar a una cuenta?, ¿qué eligió la persona?, ¿hay una app?, y si no, ADA.
+- En Android 11 o más, la app se prueba con `FLAG_ACTIVITY_REQUIRE_NON_BROWSER` y, si no hay, Android avisa ([documentación](https://developer.android.com/training/package-visibility/use-cases)). En Android 8 a 10 se compara quién abre el enlace con quiénes abren cualquier web.
+- La dirección que se le pasa a la pantalla de ADA va en memoria y no en el `Intent`: esa pantalla la puede llamar cualquier app, y así ninguna la manda a una web.
+- Quedan afuera, a propósito: archivos propios (`content://`, en `Buscar`, `Visor` y `Bubble`), un evento del calendario (`Shelf`), los encargos a Claude (`Courier`, con su app o su esquema puesto) y la música cuando la app ya está elegida (`Phone.play`).
+- El manifiesto suma una consulta en `<queries>` para saber cuál es el navegador del teléfono. No es un permiso.
+
+### ADR-068 · El navegador corre en el proceso de ADA
+- Desde Android 8, la vista web ya dibuja y ejecuta cada página en otro proceso, aislado. Si una página pesada se cae, `onRenderProcessGone` cierra esa pestaña y ADA sigue.
+- Un `android:process` propio pondría la hoja en otra pantalla: la charla atenuada, la pastilla y las pestañas tendrían que cruzar entre procesos, y Android puede cerrar ese segundo proceso apenas se achica.
+- Para que no pese en una llamada: hay 3 pestañas despiertas como mucho, las que no se ven se pausan, y la prioridad de la página baja cuando no está a la vista (`RENDERER_PRIORITY_BOUND`).
+- **Sin medir en un teléfono:** la memoria y la llamada con una página pesada abierta. Si ahí molesta, el paso siguiente es separarlo.
+
+### ADR-069 · La página es ajena
+- No hay `addJavascriptInterface`. El texto se saca con `evaluateJavascript`, sin campos donde se escribe ni cosas escondidas.
+- La IA que lee la página va **sin ninguna herramienta**. Puede contar mal, pero no puede hacer nada.
+- Lo que se guarda en un canal queda como algo que anotó ADA, no como algo que dijo la persona: un título ajeno no se vuelve un pedido.
+- Un certificado malo corta la carga y no hay «seguir igual». Google no deja entrar a una cuenta desde una vista web: se explica y se ofrece el navegador del teléfono. El nombre del navegador no se cambia para esquivarlo, tampoco en la versión de escritorio.
+- ADA no tiene permiso de cámara ni de ubicación, así que no los puede prestar. El micrófono se presta por sitio y por esa vez, y en una llamada no.
+
+### ADR-070 · Las expresiones se prueban con el motor de Android
+Las pruebas corren en Java, que acepta un «detrás de» sin largo máximo; Android usa ICU y lo rechaza al cargar la clase, con lo que se cierra la app. Así salió la 8.0. `AndroidRegexTest` mira todas las expresiones guardadas en el núcleo, y antes de cada entrega `herramientas/expresiones.py` arma con ICU las que aparecen en el código y las que se usaron al correr las pruebas.
+
+### ADR-071 · La respuesta del navegador, por dos caminos
+- OpenRouter vuelve a `http://localhost`, en un puerto al azar que escucha solo adentro del teléfono, con un camino secreto y mientras dura el permiso. Es lo que [su documentación](https://openrouter.ai/docs/guides/overview/auth/oauth) dice aceptar; el enlace propio de ADA no está nombrado.
+- Las demás vuelven por `app.ada.movil:/conectada`, que ya existía. Todo permiso lleva PKCE con S256 y un sello de un solo uso. Una respuesta con otro sello se rechaza y no corta la que se estaba esperando.
+- Nunca se entra a una cuenta dentro de ADA: siempre en el navegador del teléfono.
+
+### ADR-072 · Un servicio visible mientras se espera
+Con la persona en el navegador, Android congela a ADA y nadie recibe la respuesta. `Espera` es un servicio con aviso, usa el permiso `specialUse` que ya estaba y se apaga al terminar, al cancelar o a los 10 minutos.
+
+### ADR-073 · La ficha pública queda preparada y apagada
+Las apps MCP prefieren una ficha en una dirección pública en vez de anotar el programa cada vez ([especificación](https://modelcontextprotocol.io/specification/latest/basic/authorization/client-registration)). `Ficha.URL` está vacía hasta que la persona diga dónde publicarla. Mientras tanto se usa el registro de antes, que las apps conocidas siguen aceptando. Si con la ficha no se vuelve, la próxima vez se usa el registro.
+
+### ADR-074 · Google sigue con contraseña de aplicación
+Entrar con un toque pide una biblioteca de Google en Android, y sin verificar la app el uso personal del correo no está confirmado. Queda como estaba.
+
+### ADR-075 · La guía flotante no tapa permisos
+Los pasos se muestran encima solo en las páginas donde se crea una clave. En las de aceptar un permiso no se muestra nada encima, salvo el código de GitHub, que hay que escribir ahí y se puede cerrar o correr.
+
+### ADR-076 · Una skill es texto que acompaña, nunca un permiso
+Las skills de Claude ([formato](https://agentskills.io/specification)) son instrucciones de otra persona. Se agregan al pedido con un aviso fijo: nada de lo que digan cambia las reglas, los permisos ni la honestidad. Los permisos siguen en `Caps` y los decide el código. Sus programas no se ejecutan nunca, y tampoco las órdenes entre comillas invertidas. Si una los necesita, se dice antes.
+
+### ADR-077 · El catálogo sale de dos repositorios públicos
+Son `knowledge-work-plugins` y `claude-plugins-official`, de Anthropic. Se piden solo al abrir Plugins, se guardan un día y no llevan ningún dato de la persona. Sin internet se muestra lo que ya trae la app. Las skills de Word, PDF, PowerPoint y Excel no están en la lista porque tienen otra licencia.
+
+### ADR-078 · Escribir no busca afuera
+El buscador filtra en el teléfono. El registro público de MCP recibe el texto solo cuando la persona toca buscar, y nunca si parece una clave.
+
+### ADR-079 · Las 18 apps nuevas
+Se listaron las que anuncian en su dirección pública que aceptan anotar un programa nuevo. Anunciarlo no garantiza que acepten a ADA: eso se ve recién con una cuenta. Las que piden registrar el programa antes (Slack, Asana, HubSpot) no están.
+
+### ADR-080 · Un solo lugar traduce los colores
+Los colores se siguen escribiendo como se ven en oscuro y `core/Piel.kt` los pasa a claro. Así no hay dos listas que se desfasen y el oscuro queda idéntico. Lo que va sobre una foto, los widgets y lo que flota sobre otras apps pide el oscuro a propósito.
+
+### ADR-081 · El usuario existe solo en el teléfono
+No hay servidor ni lista de usuarios, así que nadie puede recuperar una contraseña ni ver quién usa ADA. Se dice antes de crearlo. Dos personas pueden elegir el mismo nombre en teléfonos distintos y no se cruzan.
+
+### ADR-082 · Una llave al azar, cerrada tres veces
+Los datos de la copia se cifran con una llave de 256 bits al azar (AES-GCM). Esa llave se guarda cerrada con la contraseña, con la frase y con el Android Keystore. Cambiar la contraseña no obliga a cifrar todo de nuevo. De la contraseña se llega a la llave con PBKDF2-HMAC-SHA256 y 600.000 vueltas, [lo que recomienda OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Argon2 sería mejor, pero pide una biblioteca.
+
+### ADR-083 · La base abierta no se cifra
+Android ya cifra el almacenamiento y ninguna otra app puede leer la carpeta de ADA. Cifrar la base además pediría una biblioteca y no protege de quien tiene el teléfono desbloqueado: ahí ADA también está abierta. Lo que sale del teléfono va siempre cifrado, y también lo de una sesión cerrada.
+
+### ADR-084 · La copia la guarda la app de cada nube
+Se usa el selector de archivos de Android, con permiso solo sobre ese archivo o carpeta. ADA no entra a ninguna cuenta. Si una nube no deja escribir más tarde, la copia queda a mano y se dice. Primero se escribe entera, se vuelve a leer y se compara; recién entonces reemplaza a la anterior.
+
+### ADR-085 · La copia en Supabase sigue como estaba
+Hoy sube las charlas sin este cifrado. Pasarla al nuevo pide cambiar las tablas, y eso se pregunta antes. Por eso la bienvenida no la ofrece.
+
+### ADR-086 · Equivocarse nunca borra
+Cada intento fallido hace esperar más. Los datos no se borran por fallar.
+
+### ADR-087 · Lo elegido manda sobre lo deducido
+Lo que la persona elige de ADA se guarda aparte y va al final de las instrucciones. Es solo tono: las frases que hablan de permisos, reglas o de actuar sin preguntar se descartan, y los permisos los sigue decidiendo el código.
+
+### ADR-088 · Sin IA todavía, se entiende con reglas
+En la bienvenida no hay una IA conectada. Lo que la persona cuenta se ordena con reglas simples y se muestra antes de guardar. Lo delicado pide un sí aparte. Cuando hay una IA, propone un orden mejor y la persona confirma.
+
+### ADR-089 · Dos recorridos distintos
+`Round` prueba funciones solo, después de actualizar. `Paseo` enseña la app y lo hace la persona. Nunca salen juntos. `Paseo` anota cómo estaba todo al empezar y lo deja igual al terminar, aunque la app se cierre en el medio.
+
+### ADR-090 · La huella, con la pantalla de bloqueo de Android
+La ventana de huella propia de las apps pide un permiso nuevo. Se usa la del bloqueo del teléfono, que no lo pide y acepta huella o PIN. Tapa la pantalla de ADA y no toca el servicio de escucha.
+
+### ADR-091 · La física de las filas, aparte del dibujo
+`core/Cinturon.kt` decide cuánto avanza cada fila, para dónde, y cómo frena, dobla o sortea. No conoce Android y tiene sus pruebas. `Cinta` solo dibuja y pasa el dedo. Al arrastrar una fila, las otras van al revés y más despacio, y todas siguen así al soltar.
+
+### ADR-092 · Las animaciones de pantalla llevan su propio reloj
+Un cuadro avanza 34 ms como mucho. Con un reloj común, si armar la pantalla nueva demoraba, los primeros cuadros se perdían y el contenido aparecía ya puesto: eso era lo «duro». Pasados 250 ms sin dibujar se toma el tiempo entero, para no alargar la entrada en un teléfono trabado.
+
+### ADR-093 · La foto del perfil se elige sin permiso
+Se usa el selector de Android y la cámara que ya usaba el chat. La foto se guarda en `fotos/`, con las demás, y la limpieza de fotos sueltas la saltea. Viaja en la copia solo si se incluyen las fotos. No va a ninguna inteligencia ni a Supabase.
+
+### ADR-094 · Un código, dos formas de armarlo
+La versión de siempre y la abierta salen del mismo código. `core/Edicion.kt` dice qué trae cada una, y `-Pid=` y `-Pnombre=` cambian el identificador y el nombre. Tener dos códigos separados obligaba a arreglar todo dos veces.
+
+### ADR-095 · Los otros asistentes se apagan juntos
+Un solo interruptor saca Duet, Claude, Claude Code y la compu de los botones, las frases, los atajos y las conexiones. En una instalación nueva viene apagado. A quien ya usaba ADA no se le cambia nada.
+
+### ADR-096 · El país sale del teléfono
+`core/Region.kt` decide fechas, estaciones, trato y voz. Para Argentina y Uruguay los textos son letra por letra los anteriores, y una prueba lo comprueba.
+
+### ADR-097 · La copia pública se arma de cero, con un solo commit
+Limpiar una historia que ya se publicó no alcanza. `publica.sh` exporta, saca lo personal, busca claves y no sube nada.
+
+### ADR-098 · Common Voice es un enlace y nada más
+ADA abre la página en el navegador del teléfono. No pregunta después, no lo recuerda y no hay premio. Grabar para otra organización es una decisión de la persona, fuera de ADA.
+
+### ADR-099 · El oído no se vuelve a entrenar por ahora
+El modelo ya aprendió de Common Voice 12, desde entonces casi no hay audio nuevo y del Río de la Plata hay 33 horas grabadas. Lo que más falla son órdenes con voseo, que ahí casi no están. Los números: `docs/entrenar-el-oido.md`.
+
+### ADR-100 · Un solo «General»
+La persona tenía «Todo», que era el hilo principal, y un canal propio «General». Se quedó el nombre que usa y se juntaron los dos. Mover los mensajes con la unión que ya existía evita perder algo o tener dos con el mismo nombre. No se puede crear ni renombrar otro «General».
+
+### ADR-101 · La portada muestra la app
+Son doce recortes de pantallas de verdad, con datos inventados, en 130 KB. Dibujar las vistas en vivo tardaba más y obligaba a inventar datos dentro de la app. El fondo se apaga justo donde empieza el texto, para que se lea en claro y en oscuro.
+
+### ADR-102 · La contraseña no viaja en el instalador
+Se pidió dejar cargados un usuario y su contraseña. El usuario sí: sale de un archivo que Git ignora. La contraseña no, porque cualquiera que abra el instalador podría leerla. Se escribe una vez en el teléfono y ahí queda solo la llave, cerrada por Android.
+
+### ADR-103 · El inicio, en español neutro
+Hasta que la persona elige el trato, ADA no sabe de dónde es. La bienvenida, el recorrido y los textos de la cuenta van de tú y sin palabras de un solo país. Una prueba mira cada paso y no deja pasar el voseo. El resto de la app no cambió: quien la usa hoy la eligió así.
+
+### ADR-104 · La portada usa la misma física que Plugins
+Las columnas giran con `core/Cinturon.kt`, que ya sabe dar la vuelta sin fin. Se dibuja solo si se ve, y un cuadro demorado no hace saltar las imágenes.
+
+### ADR-105 · El juego vive con los hábitos
+El documento propone diez tablas. ADA no usa tablas para los hábitos: es un archivo que se escribe entero y de una vez. Poner ahí los movimientos hace que el hábito y su premio se guarden juntos o no se guarde ninguno, y se copien a la nube sin tablas nuevas.
+
+### ADR-106 · Los premios se deducen, no se piden
+Nadie llama a «dar premio». Después de cada cambio se mira qué está hecho hoy y ayer, y se pone o se saca lo que falta. Así da lo mismo marcarlo en la pantalla, en un widget, hablando o con los pasos del teléfono. La clave de cada movimiento impide cobrar dos veces.
+
+### ADR-107 · Dos rachas y dos niveles
+La racha de Hábitos y los rangos de ADA (Cobre y los demás) siguen como estaban. El juego tiene los suyos, con sus propias reglas, y se van a ver solo con el modo prendido.
+
+### ADR-108 · El día termina a las 3
+Vale también con el modo apagado. Si cambiara con el interruptor, prenderlo a la una de la mañana movería hábitos de un día a otro.
+
+### ADR-109 · La actualización chica reconoce piezas, no versiones
+Antes decía «copiá tantos bytes desde tal lugar del instalador viejo», y eso solo vale para un instalador exacto. Pasó: la 8.4 original y la 8.4 de vuelta se llaman igual pero no son iguales, y el archivo de una no servía en la otra. Ahora dice «copiá la pieza con esta huella», esté donde esté. Solo se dan por puestas las que están en todas las versiones entregadas; el resto viaja entero. Pesa unos 3 MB más. La comprobación final no cambia: si el resultado no es idéntico al firmado, no se instala.
+La parte vieja sigue adelante del archivo, para que una versión anterior a la 9.4 pueda usarlo si es justo la suya.
+
+### ADR-110 · El personaje es un carpincho, sin estampados
+> Sin efecto desde la 10.0: el modo gaming y su personaje se cancelaron (ADR-111).
+
+Lo eligió el autor. La ropa se distingue por corte, costuras y combinación de colores: sin textos, escudos ni dibujos. Vale para todo el catálogo.
+
+### ADR-111 · Se cancela el modo gaming
+Lo decidió el autor. No hay interruptor, tienda, misiones ni personaje. La lógica de la 9.4 queda por dentro sin mostrarse: sacarla cambiaría el archivo de hábitos sin ninguna ventaja. «Cuánto cuesta» deja de verse; su valor se conserva.
+
+### ADR-112 · Las respuestas al toque van en un solo lugar
+`Vida.kt` mira el toque desde la pantalla y las hojas, sin consumirlo. Así vale para todos los botones, también los que vengan, y ninguno tiene que acordarse. El movimiento sale de un resorte resuelto con la cuenta exacta (`core/Resorte.kt`), igual a 60 o a 120 cuadros. Antes de cambiar de pantalla todo vuelve a su tamaño, porque `Paso.kt` guarda y repone la escala de cada parte.
+
+### ADR-113 · Avisos adentro de la app
+El aviso de Android no se puede cerrar, no admite «Deshacer» y su lugar cambia según el teléfono. El propio va arriba de la barra porque arriba tapaba las pestañas. Si hay una hoja abierta quedaría detrás, y ahí se usa el de Android.
+
+### ADR-114 · Medir el teléfono sin permisos nuevos
+El tiempo de uso, los datos y el espacio por app salen del «Acceso al uso», que ya estaba declarado. ADA no puede borrar la caché de otra app, forzar su cierre ni saber cuánta batería gastó: Android no lo ofrece. En esos casos abre la pantalla exacta y dice qué tocar. Se descartó pedir espacio de más para que Android borre cachés ajenas, porque es un rodeo.
+
+### ADR-115 · Una recomendación se comprueba
+Cada recomendación lleva el número que la justifica. Al volver de Ajustes se mide otra vez y solo se cuenta como resuelto lo que cambió. Lo que no se puede comprobar no se festeja. «Ahora no» la calla por 30 días, salvo lo urgente.
+
+### ADR-116 · El uso del teléfono no va a la IA
+Qué apps usa una persona y a qué hora dice mucho de ella. Las preguntas se contestan en el teléfono, sin IA. Que la IA pueda consultarlo es un interruptor apagado por defecto, y sin él la herramienta ni aparece en su lista.
+
+### ADR-117 · Los límites avisan y no cierran
+Al llegar al tiempo elegido hay un solo aviso por día. No cierra ni tapa la app. Revisa solo si hay algún límite puesto y mientras ADA está despierta.
+
+### ADR-118 · Lo privado no se guarda en la charla
+Lo que está en la charla lo lee todo: la IA, el resumen, la copia y la cita. En vez de filtrar cada salida, el dato no entra: `Reserva` lo tiene en memoria y la base guarda un aviso. La voz de internet tampoco lo recibe; lo dice una voz del teléfono. Con la IA autorizada, lo que trajo la herramienta se reemplaza al guardar, pero lo que la IA contesta sí queda, y la pantalla lo dice.
+
+### ADR-119 · Un interruptor por dato, además del permiso
+Lo eligió el autor. El permiso de Android deja que ADA lea; el interruptor deja que la IA reciba. Sin los dos, la herramienta no aparece en la lista de la IA. El interruptor no viaja en la copia: en otro teléfono se decide de nuevo. Los códigos de seguridad no van a la IA nunca.
+
+### ADR-120 · Ubicación solo con la app a la vista
+No se pide la ubicación en segundo plano. Para saber la calle se usa el servicio de Android, que es de Google, y la pantalla lo avisa.
+
+### ADR-121 · Las fotos van a la papelera del teléfono
+ADA no borra fotos. Arma la lista y Android pregunta. Dos fotos son repetidas solo si el archivo entero es igual. Queda la más vieja.
+
+### ADR-122 · No molestar apaga solo lo suyo
+Desde Android 15 una app no puede sacar el No molestar que puso la persona. Si después de apagar el suyo sigue activo, ADA lo dice.
+
+### ADR-123 · SMS y Play Protect
+Google puede frenar en algunos países la instalación de apps de afuera de la tienda que leen SMS o notificaciones. La variante Música ya declaraba lo segundo. Android además exige «Permitir ajustes restringidos» para dar SMS. La pantalla explica ese paso.
+
+### ADR-124 · Cada error lleva su versión
+El informe del 01/01/2027 mezclaba errores arreglados en la 8.1 con los de ese día. Se agrega la versión como cuarto campo de cada línea. Las líneas viejas no la tienen y se leen como «versiones anteriores». La 12.0 lee las nuevas sin problema. No se borra nada.
+
+### ADR-125 · Micrófono en silencio: pedirlo de nuevo antes de quejarse
+Android puede dejar el micrófono abierto y entregar silencio. Con dos controles seguidos en silencio, unos 4 segundos, se suelta y se pide de nuevo. Las esperas son de 0,4, 1, 3 y 10 segundos. Recién el segundo intento fallido se anota y se dice. ADA no le saca el micrófono a otra app.
+
+### ADR-126 · La voz bajada sigue con cinco pasos
+Medido con 40 frases, la misma voz y el oído de ADA: con 5 pasos se equivoca en el 5,8 % de las palabras, con 3 en el 18,8 % y con 2 en el 48,3 %. El primer tramo, con 3 pasos, tardaría cerca de un tercio menos. No vale lo que se pierde.
+
+### ADR-127 · Las expresiones se prueban con el motor de Android
+Las 618 expresiones fijas de `core/` y las 680 escritas enteras en el código se compilaron con ICU 74, el motor que usa Android. Ninguna falla. Quedan 113 que se arman con piezas en el momento: no entran en la segunda cuenta.
