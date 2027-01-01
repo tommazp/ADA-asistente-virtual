@@ -533,7 +533,7 @@ Se mide y se contesta en el teléfono. No va a la nube ni a ninguna IA, y desde 
 Al final de Ajustes están «Cerrar sesión», «Borrar todo» y «Eliminar cuenta». «Borrar todo» saca lo del teléfono y la copia, y deja el usuario. «Eliminar cuenta» se lleva también el usuario. Las dos piden la contraseña. Si la copia no se puede borrar, dice dónde quedó. Lo subido a Supabase se borra desde Supabase.
 
 
-Borrar un canal borra sus mensajes, fotos y archivos. «Borrar todo lo que recuerda» también lo saca de la nube. Desinstalar borra lo del teléfono, pero **no** la copia en la nube ni lo guardado en Descargas. El detalle está en [RELEASE.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/RELEASE.md).
+Borrar un canal borra sus mensajes, fotos y archivos. «Borrar todo lo que recuerda» también lo saca de la nube. Desinstalar borra lo del teléfono, pero **no** la copia en la nube ni lo guardado en Descargas. El detalle está en [RELEASE.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/docs/quality/RELEASE.md).
 
 ## Lo que se busca en la app
 
@@ -661,7 +661,7 @@ flowchart TD
 | `reuniones/` | Un archivo por reunión, sin el audio |
 | Preferencias | Ajustes y, cifradas, las claves |
 
-Una versión nueva no puede romper lo guardado por la anterior. Qué cambió en cada una: [MIGRATIONS.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/MIGRATIONS.md).
+Una versión nueva no puede romper lo guardado por la anterior. Qué cambió en cada una: [MIGRATIONS.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/docs/quality/MIGRATIONS.md).
 
 ## Los equipos
 
@@ -669,7 +669,7 @@ El teléfono y la computadora no se conectan directo. Se dejan mensajes en el Su
 
 ## Decisiones
 
-El porqué de cada elección está en [DECISIONS.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/DECISIONS.md). Las que más pesan:
+El porqué de cada elección está en [DECISIONS.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/docs/quality/DECISIONS.md). Las que más pesan:
 
 - **El oído va adentro del teléfono**, por privacidad y porque anda sin internet.
 - **Router propio** en vez de un servicio intermedio: no suma costo ni otra empresa que vea la charla.
@@ -688,7 +688,7 @@ El porqué de cada elección está en [DECISIONS.md](https://github.com/tommazp/
 3. En **Plugins**, tocar **Conectar** en OpenRouter y aceptar. Con eso ya contesta. Sumando una o dos claves gratis más, casi nunca se corta.
 4. Opcional: enseñarle los llamados, elegir una voz y ponerla como asistente del teléfono.
 
-Las claves se sacan en la página de cada servicio. La lista está en [LEEME.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/LEEME.md). Una sola cuenta por servicio: usar varias para sumar cupo va contra sus términos.
+Las claves se sacan en la página de cada servicio. La lista está en [LEEME.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/LEEME.md). Una sola cuenta por servicio: usar varias para sumar cupo va contra sus términos.
 
 Si Android marca un permiso como «configuración restringida»: Ajustes › Apps › ADA › ⋮ › Permitir configuración restringida.
 
@@ -726,11 +726,11 @@ go test ./...
 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o ADA-compu.exe .
 ```
 
-Cómo se prepara una entrega: [RELEASE.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/RELEASE.md).
+Cómo se prepara una entrega: [RELEASE.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/docs/quality/RELEASE.md).
 
 ## Licencias
 
-El proyecto no tiene una licencia propia publicada: el código se puede leer, pero eso no da permiso para reutilizarlo. Lo de otros está en [THIRD_PARTY_NOTICES.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/THIRD_PARTY_NOTICES.md). Antes de repartir un instalador hay que resolver lo marcado en [MODELS.md](#anexo-b-modelos-y-licencias): sherpa-onnx trae espeak-ng, que es GPL 3.
+El proyecto no tiene una licencia propia publicada: el código se puede leer, pero eso no da permiso para reutilizarlo. Lo de otros está en [THIRD_PARTY_NOTICES.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/THIRD_PARTY_NOTICES.md). Antes de repartir un instalador hay que resolver lo marcado en [MODELS.md](#anexo-b-modelos-y-licencias): sherpa-onnx trae espeak-ng, que es GPL 3.
 
 ---
 
@@ -749,7 +749,7 @@ El proyecto no tiene una licencia propia publicada: el código se puede leer, pe
 
 En la 12.1 son 682 pruebas del núcleo y 454 de pantalla. De esas, 15 se saltean: necesitan archivos o servicios reales, o son mediciones aparte. Un arreglo lleva primero una prueba que falla y muestra el problema.
 
-El detalle, función por función, está en [TEST_MATRIX.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/TEST_MATRIX.md).
+El detalle, función por función, está en [TEST_MATRIX.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/docs/quality/TEST_MATRIX.md).
 
 ## Interrupciones en la 7.2
 
@@ -1450,13 +1450,13 @@ Todo lo de la 7.2 a la 12.1 se probó en una computadora. En un teléfono falta:
 - Un modo sin internet más capaz, con una IA chica adentro del teléfono.
 - Cámara en vivo, para charlar sobre lo que se ve.
 
-El resto de las ideas está en [IDEAS.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/IDEAS.md).
+El resto de las ideas está en [IDEAS.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/IDEAS.md).
 
 ---
 
 # Anexo A. Todos los cambios
 
-Lo más nuevo arriba. Lo que cambia en los datos guardados está en [docs/quality/MIGRATIONS.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/quality/MIGRATIONS.md). De la 1.0 a la 2.5 no quedó lista.
+Lo más nuevo arriba. Lo que cambia en los datos guardados está en [docs/quality/MIGRATIONS.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/docs/quality/MIGRATIONS.md). De la 1.0 a la 2.5 no quedó lista.
 
 ## 12.1 · 01/01/2027
 Lo que salió del informe de errores del teléfono. No suma permisos ni bibliotecas, no cambia Supabase y no borra nada.
@@ -1541,7 +1541,7 @@ Trae juntas la 9.1 y la 9.2. No suma permisos ni bibliotecas, y no cambia la bas
 - **Nuevo:** «Ayudar a que las IA entiendan mejor el español», en Ajustes, «Para escucharte siempre». Abre Common Voice, de Mozilla, en el navegador. ADA no manda ni guarda nada.
 - **Nuevo, para quien compile:** otro identificador y otro nombre con `-Pid=` y `-Pnombre=`, y aviso de versiones nuevas en GitHub. En la versión de siempre ese aviso no aparece, porque no hay un repositorio elegido.
 - **Nuevo, sin publicar:** `herramientas/publica.sh` arma una copia limpia para abrir el código.
-- **Nuevo:** [docs/entrenar-el-oido.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/entrenar-el-oido.md), si conviene o no entrenar el oído con Common Voice.
+- **Nuevo:** [docs/entrenar-el-oido.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/docs/entrenar-el-oido.md), si conviene o no entrenar el oído con Common Voice.
 
 ## 9.0 · 30/12/2026
 No suma permisos ni bibliotecas, y no cambia Supabase. Quien ya la usaba no pasa por la bienvenida ni pierde nada.
@@ -1578,7 +1578,7 @@ No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
 ## 8.3 · 30/12/2026
 Última de las cuatro etapas. No suma permisos ni bibliotecas, y no cambia la base ni Supabase.
 - **Nuevo: entrar con la cuenta en OpenRouter.** Se toca Conectar, se acepta en el navegador del teléfono y queda andando. No se copia ninguna clave.
-- **Nuevo: GitHub con un código corto y Cloudflare con un toque**, después de registrar a ADA una vez en cada uno. Los pasos están en [docs/conexiones-preparar.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/docs/conexiones-preparar.md). Sin eso, siguen con clave, como hasta ahora.
+- **Nuevo: GitHub con un código corto y Cloudflare con un toque**, después de registrar a ADA una vez en cada uno. Los pasos están en [docs/conexiones-preparar.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/docs/conexiones-preparar.md). Sin eso, siguen con clave, como hasta ahora.
 - **Nuevo: «Pegar y probar».** Reconoce de qué servicio es la clave, la prueba, la guarda cifrada y borra lo copiado. Si es de otro, lo dice y ofrece conectarla ahí. El portapapeles se lee solo con ese toque. Los pasos quedan a la vista sobre el navegador si ADA ya puede mostrarse encima; si no, en un aviso.
 - **Cambió la pantalla Conexiones:** Para empezar, Con un toque y Con una clave. Cada tarjeta dice qué se gana, qué va a poder hacer ADA, cuánto cuesta y qué pasa con los datos. Los estados van con palabras: «Sin cupo hasta las 21», «Hay que volver a entrar».
 - **Cambió «conectá GitHub» por voz:** abre directo el permiso. Aceptar es siempre un toque en la página.
@@ -1816,10 +1816,10 @@ El pedido se escribió mirando la 3.9 y proponía llamarla 3.9.1. Se hizo sobre 
 - Los logos nuevos son de Simple Icons (CC0). Cada marca es de su dueño.
 
 ## 3.8 · 27/12/2026
-- Charla en vivo con Gemini, la barra de abajo que se dobla y el contenido que sube escalonado. Detalle en [LEEME.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/LEEME.md).
+- Charla en vivo con Gemini, la barra de abajo que se dobla y el contenido que sube escalonado. Detalle en [LEEME.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/LEEME.md).
 
 ## 3.7 · 27/12/2026
-- Una voz única creada con ElevenLabs y atender con el teléfono bloqueado. Detalle en [LEEME.md](https://github.com/tommazp/ada-asistente-virtual/blob/documentacion/LEEME.md).
+- Una voz única creada con ElevenLabs y atender con el teléfono bloqueado. Detalle en [LEEME.md](https://github.com/tommazp/ada-asistente-virtual/blob/main/LEEME.md).
 
 ## 3.6 · 27/12/2026
 - El reproductor de música nuevo.
